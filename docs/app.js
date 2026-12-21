@@ -31,6 +31,10 @@ async function init() {
   if (state.config.subtitle) {
     document.getElementById("site-subtitle").textContent = state.config.subtitle;
   }
+  if (state.config.linkedinUrl) {
+    const li = document.getElementById("linkedin-link");
+    if (li) li.href = state.config.linkedinUrl;
+  }
 
   const activeDays = state.config.activeDaysThreshold ?? 90;
 
@@ -215,6 +219,52 @@ function buildTaperedBough(p0, p1, p2, p3, startWidth, endWidth, steps = 14) {
   return `M ${leftPts.join(" L ")} L ${rightPts.join(" L ")} Z`;
 }
 
+function appendRecursiveTwigs(parent, origin, angleRad, length, width, depth, color, isFrozen, seed = 1) {
+  if (depth <= 0 || length < 12) return;
+  const jitter = ((Math.sin(seed * 12.9898) * 43758.5453) % 1);
+  const end = {
+    x: origin.x + Math.cos(angleRad) * length,
+    y: origin.y + Math.sin(angleRad) * length
+  };
+  const midAngle = angleRad + (jitter - 0.5) * 0.22;
+  const cp1 = {
+    x: origin.x + Math.cos(midAngle) * (length * 0.38),
+    y: origin.y + Math.sin(midAngle) * (length * 0.38)
+  };
+  const cp2 = {
+    x: origin.x + Math.cos(angleRad) * (length * 0.72),
+    y: origin.y + Math.sin(angleRad) * (length * 0.72)
+  };
+
+  parent
+    .append("path")
+    .attr("d", buildTaperedBough(origin, cp1, cp2, end, width, width * 0.35, 8))
+    .attr("fill", color)
+    .attr("opacity", isFrozen ? 0.32 : 0.55 + depth * 0.14);
+
+  if (depth === 1) {
+    parent
+      .append("circle")
+      .attr("cx", end.x)
+      .attr("cy", end.y)
+      .attr("r", 4.5)
+      .attr("fill", color)
+      .attr("opacity", isFrozen ? 0.12 : 0.28)
+      .attr("filter", "url(#d3-glow)");
+    parent
+      .append("circle")
+      .attr("cx", end.x)
+      .attr("cy", end.y)
+      .attr("r", 1.7)
+      .attr("fill", "#ffffff")
+      .attr("opacity", isFrozen ? 0.45 : 0.85);
+  }
+
+  const spread = 0.44;
+  appendRecursiveTwigs(parent, end, angleRad - spread, length * 0.66, width * 0.58, depth - 1, color, isFrozen, seed + 1.3);
+  appendRecursiveTwigs(parent, end, angleRad + spread * 0.85, length * 0.62, width * 0.54, depth - 1, color, isFrozen, seed + 2.7);
+}
+
 function renderTree() {
   updateStats();
   const visible = getFilteredRepos();
@@ -222,10 +272,12 @@ function renderTree() {
 
   const width = 1280;
   const rowStep = 66;
-  const height = Math.max(820, 290 + visible.length * rowStep);
+  const height = Math.max(840, 300 + visible.length * rowStep);
   const cx = width / 2;
   const trunkTopY = 125;
   const trunkBottomY = height - 125;
+  const trunkH = trunkBottomY - trunkTopY;
+  const trunkXAt = (y) => cx + Math.sin(((trunkBottomY - y) / trunkH) * Math.PI * 1.6) * 14;
 
   // Defs for glow
   const defs = zoomLayer.append("defs");
@@ -270,76 +322,37 @@ function renderTree() {
       .attr("opacity", 0.22 + (i % 5) * 0.12);
   }
 
-  // Yggdrasil tapered roots
-  const rootConfigs = [
-    { dx: -260, dy: 82, c1x: -35, c1y: 45, c2x: -135, c2y: 60, w: 6 },
-    { dx: 260, dy: 82, c1x: 35, c1y: 45, c2x: 135, c2y: 60, w: 6 },
-    { dx: -165, dy: 100, c1x: -20, c1y: 52, c2x: -80, c2y: 78, w: 4 },
-    { dx: 165, dy: 100, c1x: 20, c1y: 52, c2x: 80, c2y: 78, w: 4 },
-    { dx: -75, dy: 112, c1x: -12, c1y: 55, c2x: -38, c2y: 88, w: 2.8 },
-    { dx: 75, dy: 112, c1x: 12, c1y: 55, c2x: 38, c2y: 88, w: 2.8 }
-  ];
-  rootConfigs.forEach((rc) => {
-    const poly = buildTaperedBough(
-      { x: cx, y: trunkBottomY - 6 },
-      { x: cx + rc.c1x, y: trunkBottomY + rc.c1y },
-      { x: cx + rc.c2x, y: trunkBottomY + rc.c2y },
-      { x: cx + rc.dx, y: trunkBottomY + rc.dy },
-      rc.w,
-      0.6,
-      10
-    );
-    zoomLayer
-      .append("path")
-      .attr("d", poly)
-      .attr("fill", "url(#d3-sacred-trunk)")
-      .attr("opacity", 0.68)
-      .attr("filter", "url(#d3-glow)");
+  // Recursive botanical roots & crown canopy
+  const rootGroup = zoomLayer.append("g").attr("filter", "url(#d3-glow)");
+  const rootBase = { x: trunkXAt(trunkBottomY), y: trunkBottomY - 6 };
+  [Math.PI * 0.88, Math.PI * 0.74, Math.PI * 0.60, Math.PI * 0.40, Math.PI * 0.26, Math.PI * 0.12].forEach((ang, idx) => {
+    appendRecursiveTwigs(rootGroup, rootBase, ang, 95 + (idx % 2 === 0 ? 40 : 18), 6, 3, "#f59e0b", false, idx + 1);
   });
 
-  // Crown canopy filaments
-  const crownConfigs = [
-    { dx: -240, dy: -75, c1x: -25, c1y: -42, c2x: -115, c2y: -65, w: 4, col: "#34d399" },
-    { dx: 240, dy: -75, c1x: 25, c1y: -42, c2x: 115, c2y: -65, w: 4, col: "#34d399" },
-    { dx: -145, dy: -94, c1x: -16, c1y: -46, c2x: -70, c2y: -80, w: 3.2, col: "#fef08a" },
-    { dx: 145, dy: -94, c1x: 16, c1y: -46, c2x: 70, c2y: -80, w: 3.2, col: "#fef08a" },
-    { dx: 0, dy: -108, c1x: -6, c1y: -50, c2x: 6, c2y: -86, w: 2.8, col: "#38bdf8" }
-  ];
-  crownConfigs.forEach((cc) => {
-    const end = { x: cx + cc.dx, y: trunkTopY + cc.dy };
-    const poly = buildTaperedBough(
-      { x: cx, y: trunkTopY + 10 },
-      { x: cx + cc.c1x, y: trunkTopY + cc.c1y },
-      { x: cx + cc.c2x, y: trunkTopY + cc.c2y },
-      end,
-      cc.w,
-      0.5,
-      10
-    );
-    zoomLayer
-      .append("path")
-      .attr("d", poly)
-      .attr("fill", cc.col)
-      .attr("opacity", 0.72)
-      .attr("filter", "url(#d3-glow)");
-    zoomLayer
-      .append("circle")
-      .attr("cx", end.x)
-      .attr("cy", end.y)
-      .attr("r", 2.5)
-      .attr("fill", cc.col);
+  const crownGroup = zoomLayer.append("g").attr("filter", "url(#d3-glow)");
+  const crownBase = { x: trunkXAt(trunkTopY), y: trunkTopY + 8 };
+  [
+    { ang: -Math.PI * 0.84, len: 100, col: "#34d399" },
+    { ang: -Math.PI * 0.67, len: 112, col: "#fef08a" },
+    { ang: -Math.PI * 0.50, len: 108, col: "#fef08a" },
+    { ang: -Math.PI * 0.33, len: 112, col: "#38bdf8" },
+    { ang: -Math.PI * 0.16, len: 100, col: "#34d399" }
+  ].forEach((cs, idx) => {
+    appendRecursiveTwigs(crownGroup, crownBase, cs.ang, cs.len, 4.4, 3, cs.col, false, idx + 10);
   });
 
-  // Tapered Sacred Timeline Trunk
-  const trunkPoly = buildTaperedBough(
-    { x: cx, y: trunkBottomY },
-    { x: cx - 4, y: trunkBottomY - (trunkBottomY - trunkTopY) * 0.35 },
-    { x: cx + 4, y: trunkBottomY - (trunkBottomY - trunkTopY) * 0.7 },
-    { x: cx, y: trunkTopY },
-    18,
-    5.5,
-    20
-  );
+  // Tapered organic Sacred Timeline Trunk
+  const leftTrunk = [];
+  const rightTrunk = [];
+  for (let i = 0; i <= 28; i++) {
+    const t = i / 28;
+    const y = trunkBottomY - t * trunkH;
+    const x = trunkXAt(y);
+    const halfW = (26 * (1 - t * 0.72)) / 2;
+    leftTrunk.push(`${(x - halfW).toFixed(1)},${y.toFixed(1)}`);
+    rightTrunk.unshift(`${(x + halfW).toFixed(1)},${y.toFixed(1)}`);
+  }
+  const trunkPoly = `M ${leftTrunk.join(" L ")} L ${rightTrunk.join(" L ")} Z`;
   zoomLayer
     .append("path")
     .attr("d", trunkPoly)
@@ -356,7 +369,8 @@ function renderTree() {
   let lastYear = null;
 
   visible.forEach((repo, idx) => {
-    const yBase = trunkBottomY - 46 - idx * rowStep;
+    const yBase = trunkBottomY - 48 - idx * rowStep;
+    const xBase = trunkXAt(yBase);
     const side = idx % 2 === 0 ? -1 : 1;
     const year = new Date(repo.createdAtMs).getFullYear();
 
@@ -364,16 +378,16 @@ function renderTree() {
       lastYear = year;
       const yg = zoomLayer
         .append("g")
-        .attr("transform", `translate(${cx}, ${yBase + 26})`);
+        .attr("transform", `translate(${xBase}, ${yBase + 26})`);
       yg.append("rect")
         .attr("x", -24)
         .attr("y", -9.5)
         .attr("width", 48)
         .attr("height", 19)
         .attr("rx", 9.5)
-        .attr("fill", "#060d1f")
+        .attr("fill", "#050b1c")
         .attr("stroke", "#f59e0b")
-        .attr("stroke-opacity", 0.7);
+        .attr("stroke-opacity", 0.75);
       yg.append("text")
         .attr("y", 4)
         .attr("text-anchor", "middle")
@@ -385,14 +399,14 @@ function renderTree() {
 
     const ageYears = Math.max(0.2, (NOW - repo.createdAtMs) / (365 * DAY_MS));
     const commitFactor = Math.min(1, Math.log10(repo.commits + 1) / 2.8);
-    const reachX = 190 + Math.min(70, ageYears * 18) + commitFactor * 60;
+    const reachX = 185 + Math.min(68, ageYears * 18) + commitFactor * 58;
     const riseY = 52 + ((idx * 17) % 20);
-    const startW = 5 + Math.min(4.5, Math.log2(repo.commits + 2) * 0.6);
+    const startW = 6 + Math.min(5, Math.log2(repo.commits + 2) * 0.65);
 
-    const p0 = { x: cx + side * 3, y: yBase };
-    const p1 = { x: cx + side * reachX * 0.18, y: yBase - riseY * 0.55 };
-    const p2 = { x: cx + side * reachX * 0.58, y: yBase - riseY * 1.05 };
-    const p3 = { x: cx + side * reachX, y: yBase - riseY * 0.78 };
+    const p0 = { x: xBase + side * 4, y: yBase };
+    const p1 = { x: xBase + side * reachX * 0.2, y: yBase - riseY * 0.58 };
+    const p2 = { x: xBase + side * reachX * 0.58, y: yBase - riseY * 1.06 };
+    const p3 = { x: xBase + side * reachX, y: yBase - riseY * 0.78 };
 
     const centerlineD = `M ${p0.x} ${p0.y} C ${p1.x} ${p1.y}, ${p2.x} ${p2.y}, ${p3.x} ${p3.y}`;
     const taperedBough = buildTaperedBough(p0, p1, p2, p3, startW, 1.4, 14);
@@ -435,34 +449,15 @@ function renderTree() {
       .attr("opacity", isFrozen ? 0.08 : 0.2)
       .attr("filter", "url(#d3-glow)");
 
-    // Sub-twigs
+    // Recursive botanical sub-branches with glowing leaf clusters
     [
-      { t: 0.42, dx: side * 44, dy: -32, w: 2.2 },
-      { t: 0.68, dx: side * 50, dy: 22, w: 1.8 }
-    ].forEach((tw) => {
-      const origin = cubicAt(p0, p1, p2, p3, tw.t);
-      const end = { x: origin.x + tw.dx, y: origin.y + tw.dy };
-      const twPoly = buildTaperedBough(
-        origin,
-        { x: origin.x + tw.dx * 0.45, y: origin.y + tw.dy * 0.15 },
-        { x: origin.x + tw.dx * 0.75, y: origin.y + tw.dy * 0.85 },
-        end,
-        tw.w,
-        0.4,
-        8
-      );
-      branchG
-        .append("path")
-        .attr("d", twPoly)
-        .attr("fill", color)
-        .attr("opacity", isFrozen ? 0.28 : 0.65);
-      branchG
-        .append("circle")
-        .attr("cx", end.x)
-        .attr("cy", end.y)
-        .attr("r", 2.8)
-        .attr("fill", color)
-        .attr("opacity", isFrozen ? 0.4 : 0.9);
+      { t: 0.42, angOffset: -0.58, len: 52, w: startW * 0.42 },
+      { t: 0.68, angOffset: 0.48, len: 46, w: startW * 0.34 }
+    ].forEach((fp, fIdx) => {
+      const origin = cubicAt(p0, p1, p2, p3, fp.t);
+      const baseAngle = side === 1 ? -0.35 : Math.PI + 0.35;
+      const angle = baseAngle + side * fp.angOffset;
+      appendRecursiveTwigs(branchG, origin, angle, fp.len, fp.w, 2, color, isFrozen, idx * 3 + fIdx + 1);
     });
 
     // Tapered organic bough
