@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multiverse of Code — Sacred Timeline Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud-header">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true"></div>
+        <div>
+          <h1 id="site-title">MULTIVERSE OF CODE</h1>
+          <p id="site-subtitle" class="subtitle">Sacred Timeline &amp; Branching Realities</p>
+        </div>
+      </div>
+
+      <div class="hud-stats" id="hud-stats">
+        <div class="stat-pill"><span class="stat-label">Universes</span><strong id="stat-repos">0</strong></div>
+        <div class="stat-pill"><span class="stat-label">Commits</span><strong id="stat-commits">0</strong></div>
+        <div class="stat-pill"><span class="stat-label">Stars</span><strong id="stat-stars">0</strong></div>
+        <div class="stat-pill active-pill"><span class="stat-label">Active</span><strong id="stat-active">0</strong></div>
+      </div>
+
+      <div class="view-switch">
+        <button class="btn btn-tab active" data-view="tree">Multiverse Tree</button>
+        <button class="btn btn-tab" data-view="table">Tracker Table</button>
+      </div>
+    </header>
+
+    <!-- Filter & Temporal Loom Bar -->
+    <section class="controls-bar">
+      <div class="temporal-loom">
+        <button id="play-btn" class="btn btn-gold" title="Replay timeline growth">▶ Replay</button>
+        <label for="time-slider" class="loom-label">
+          Temporal Loom: <strong id="time-display">—</strong>
+        </label>
+        <input id="time-slider" type="range" min="0" max="100" value="100" />
+      </div>
+
+      <div class="filters-row">
+        <input id="search-input" type="search" placeholder="Search universe or topic..." />
+        <div class="status-filters" id="status-filters">
+          <button class="chip active" data-status="all">All</button>
+          <button class="chip" data-status="active">🟢 Active</button>
+          <button class="chip" data-status="quiet">🟡 Quiet</button>
+          <button class="chip" data-status="frozen">❄️ Frozen</button>
+        </div>
+        <button id="reset-zoom-btn" class="btn btn-ghost">Reset View</button>
+      </div>
+
+      <div class="skill-chips" id="skill-chips"></div>
+    </section>
+
+    <!-- Main Stage -->
+    <main class="stage">
+      <div id="tree-view" class="tree-view active">
+        <svg id="multiverse-svg"></svg>
+        <div id="tooltip" class="tooltip hidden"></div>
+      </div>
+
+      <div id="table-view" class="table-view">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="name">Universe</th>
+                <th>Skills</th>
+                <th data-sort="commits">Commits</th>
+                <th data-sort="stargazerCount">Stars</th>
+                <th data-sort="createdAtMs">Created</th>
+                <th data-sort="pushedAtMs">Last Update</th>
+                <th data-sort="status">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Inspector Drawer -->
+      <aside id="inspector" class="inspector hidden">
+        <button id="close-inspector" class="close-btn" aria-label="Close inspector">×</button>
+        <div id="inspector-content"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

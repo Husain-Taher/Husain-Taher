@@ -1,0 +1,357 @@
+[
+  {
+    "name": "Project-Loom",
+    "description": null,
+    "url": "https://github.com/Husain-Taher/Project-Loom",
+    "homepageUrl": null,
+    "createdAt": "2026-09-05T23:12:28Z",
+    "pushedAt": "2026-09-05T23:27:41Z",
+    "isArchived": false,
+    "stargazerCount": 1,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "TypeScript",
+      "color": null
+    },
+    "languages": {
+      "nodes": [
+        {
+          "name": "TypeScript",
+          "color": null
+        }
+      ]
+    },
+    "repositoryTopics": {
+      "nodes": []
+    },
+    "defaultBranchRef": {
+      "target": {
+        "history": {
+          "totalCount": 216
+        }
+      }
+    }
+  },
+  {
+    "name": "ClassCanvas-Configurable-Tuition-Learning-Platform",
+    "description": null,
+    "url": "https://github.com/Husain-Taher/ClassCanvas-Configurable-Tuition-Learning-Platform",
+    "homepageUrl": null,
+    "createdAt": "2026-09-06T03:51:22Z",
+    "pushedAt": "2026-09-06T04:12:04Z",
+    "isArchived": false,
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "TypeScript",
+      "color": null
+    },
+    "languages": {
+      "nodes": [
+        {
+          "name": "TypeScript",
+          "color": null
+        }
+      ]
+    },
+    "repositoryTopics": {
+      "nodes": []
+    },
+    "defaultBranchRef": {
+      "target": {
+        "history": {
+          "totalCount": 80
+        }
+      }
+    }
+  },
+  {
+    "name": "lucid-observatory",
+    "description": null,
+    "url": "https://github.com/Husain-Taher/lucid-observatory",
+    "homepageUrl": "https://lucid-observatory.vercel.app",
+    "createdAt": "2026-09-11T00:57:03Z",
+    "pushedAt": "2026-09-11T03:19:41Z",
+    "isArchived": false,
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "TypeScript",
+      "color": null
+    },
+    "languages": {
+      "nodes": [
+        {
+          "name": "TypeScript",
+          "color": null
+        }
+      ]
+    },
+    "repositoryTopics": {
+      "nodes": []
+    },
+    "defaultBranchRef": {
+      "target": {
+        "history": {
+          "totalCount": 18
+        }
+      }
+    }
+  },
+  {
+    "name": "Texas-Air-Quality-E-STGCN-Spatio-Temporal-Graph-AI-Workstation",
+    "description": null,
+    "url": "https://github.com/Husain-Taher/Texas-Air-Quality-E-STGCN-Spatio-Temporal-Graph-AI-Workstation",
+    "homepageUrl": null,
+    "createdAt": "2026-09-11T21:38:52Z",
+    "pushedAt": "2026-09-11T21:44:34Z",
+    "isArchived": false,
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "Jupyter Notebook",
+      "color": null
+    },
+    "languages": {
+      "nodes": [
+        {
+          "name": "Jupyter Notebook",
+          "color": null
+        }
+      ]
+    },
+    "repositoryTopics": {
+      "nodes": []
+    },
+    "defaultBranchRef": {
+      "target": {
+        "history": {
+          "totalCount": 296
+        }
+      }
+    }
+  },
+  {
+    "name": "EventMesh-Distributed-Real-Time-Data-Platform",
+    "description": null,
+    "url": "https://github.com/Husain-Taher/EventMesh-Distributed-Real-Time-Data-Platform",
+    "homepageUrl": null,
+    "createdAt": "2026-09-11T22:56:15Z",
+    "pushedAt": "2026-12-21T05:49:33Z",
+    "isArchived": false,
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "Java",
+      "color": null
+    },
+    "languages": {
+      "nodes": [
+        {
+          "name": "Java",
+          "color": null
+        }
+      ]
+    },
+    "repositoryTopics": {
+      "nodes": []
+    },
+    "defaultBranchRef": {
+      "target": {
+        "history": {
+          "totalCount": 9
+        }
+      }
+    }
+  },
+  {
+    "name": "Arlington-Live",
+    "description": null,
+    "url": "https://github.com/Husain-Taher/Arlington-Live",
+    "homepageUrl": null,
+    "createdAt": "2026-09-21T18:44:20Z",
+    "pushedAt": "2026-12-21T05:46:31Z",
+    "isArchived": false,
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "Python",
+      "color": null
+    },
+    "languages": {
+      "nodes": [
+        {
+          "name": "Python",
+          "color": null
+        }
+      ]
+    },
+    "repositoryTopics": {
+      "nodes": []
+    },
+    "defaultBranchRef": {
+      "target": {
+        "history": {
+          "totalCount": 111
+        }
+      }
+    }
+  },
+  {
+    "name": "OTT-Intelligence-Platform",
+    "description": null,
+    "url": "https://github.com/Husain-Taher/OTT-Intelligence-Platform",
+    "homepageUrl": "https://ott-intelligence-web.vercel.app",
+    "createdAt": "2026-10-10T18:01:44Z",
+    "pushedAt": "2026-10-11T19:48:57Z",
+    "isArchived": false,
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "Python",
+      "color": null
+    },
+    "languages": {
+      "nodes": [
+        {
+          "name": "Python",
+          "color": null
+        }
+      ]
+    },
+    "repositoryTopics": {
+      "nodes": []
+    },
+    "defaultBranchRef": {
+      "target": {
+        "history": {
+          "totalCount": 100
+        }
+      }
+    }
+  },
+  {
+    "name": "Bridge",
+    "description": null,
+    "url": "https://github.com/Husain-Taher/Bridge",
+    "homepageUrl": "https://bridge-seven-theta.vercel.app",
+    "createdAt": "2026-10-12T21:07:35Z",
+    "pushedAt": "2026-10-12T21:52:19Z",
+    "isArchived": false,
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "TypeScript",
+      "color": null
+    },
+    "languages": {
+      "nodes": [
+        {
+          "name": "TypeScript",
+          "color": null
+        }
+      ]
+    },
+    "repositoryTopics": {
+      "nodes": []
+    },
+    "defaultBranchRef": {
+      "target": {
+        "history": {
+          "totalCount": 12
+        }
+      }
+    }
+  },
+  {
+    "name": "Halal-Checker",
+    "description": null,
+    "url": "https://github.com/Husain-Taher/Halal-Checker",
+    "homepageUrl": "https://halal-checker-nu.vercel.app",
+    "createdAt": "2026-10-17T16:51:12Z",
+    "pushedAt": "2026-10-17T16:55:36Z",
+    "isArchived": false,
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "TypeScript",
+      "color": null
+    },
+    "languages": {
+      "nodes": [
+        {
+          "name": "TypeScript",
+          "color": null
+        }
+      ]
+    },
+    "repositoryTopics": {
+      "nodes": []
+    },
+    "defaultBranchRef": {
+      "target": {
+        "history": {
+          "totalCount": 8
+        }
+      }
+    }
+  },
+  {
+    "name": "RoomMatch",
+    "description": null,
+    "url": "https://github.com/Husain-Taher/RoomMatch",
+    "homepageUrl": null,
+    "createdAt": "2026-10-26T03:36:37Z",
+    "pushedAt": "2026-10-26T03:36:38Z",
+    "isArchived": false,
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": null,
+    "languages": {
+      "nodes": []
+    },
+    "repositoryTopics": {
+      "nodes": []
+    },
+    "defaultBranchRef": {
+      "target": {
+        "history": {
+          "totalCount": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "ProjectPath-Handshake-Project-Prototype",
+    "description": null,
+    "url": "https://github.com/Husain-Taher/ProjectPath-Handshake-Project-Prototype",
+    "homepageUrl": "https://projectpath-handshake-project-proto.vercel.app",
+    "createdAt": "2026-12-20T22:12:35Z",
+    "pushedAt": "2026-12-20T22:18:40Z",
+    "isArchived": false,
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "TypeScript",
+      "color": null
+    },
+    "languages": {
+      "nodes": [
+        {
+          "name": "TypeScript",
+          "color": null
+        }
+      ]
+    },
+    "repositoryTopics": {
+      "nodes": []
+    },
+    "defaultBranchRef": {
+      "target": {
+        "history": {
+          "totalCount": 10
+        }
+      }
+    }
+  }
+]

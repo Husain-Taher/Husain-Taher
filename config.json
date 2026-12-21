@@ -1,0 +1,37 @@
+{
+  "username": "Husain-Taher",
+  "siteUrl": "https://Husain-Taher.github.io/Husain-Taher/",
+  "title": "MULTIVERSE OF CODE",
+  "subtitle": "Sacred Timeline & Branching Realities",
+  "maxSvgBranches": 14,
+  "activeDaysThreshold": 90,
+  "quietDaysThreshold": 365,
+  "featuredRepos": [],
+  "skills": [
+    "TypeScript",
+    "JavaScript",
+    "Python",
+    "Rust",
+    "Go",
+    "React",
+    "Node.js",
+    "Docker"
+  ],
+  "languageColors": {
+    "TypeScript": "#38bdf8",
+    "JavaScript": "#facc15",
+    "Python": "#4ade80",
+    "Rust": "#fb923c",
+    "Go": "#22d3ee",
+    "HTML": "#f87171",
+    "CSS": "#c084fc",
+    "Shell": "#a3e635",
+    "C++": "#f472b6",
+    "C": "#94a3b8",
+    "Java": "#fb7185",
+    "Ruby": "#e11d48",
+    "Swift": "#f97316",
+    "Kotlin": "#a78bfa",
+    "Dart": "#2dd4bf"
+  }
+}

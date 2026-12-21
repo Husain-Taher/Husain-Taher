@@ -1,0 +1,11 @@
+{
+  "name": "github-multiverse-tree",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "render": "node scripts/render.mjs",
+    "preview": "npx serve docs"
+  }
+}

@@ -1,0 +1,373 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 903" width="100%" height="100%" role="img" aria-label="MULTIVERSE OF CODE">
+  <defs>
+    <radialGradient id="bg-void" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#0b1736"/>
+      <stop offset="55%" stop-color="#060c1f"/>
+      <stop offset="100%" stop-color="#02040a"/>
+    </radialGradient>
+    <radialGradient id="nebula-emerald" cx="50%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebula-gold" cx="50%" cy="72%" r="40%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sacred-trunk" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="45%" stop-color="#fef08a"/>
+      <stop offset="80%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="trunk-glow" x="-80%" y="-10%" width="260%" height="120%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .draw-branch {
+        stroke-dasharray: 520;
+        stroke-dashoffset: 520;
+        animation: drawBranch 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .energy-pulse {
+        stroke-dasharray: 14 28;
+        animation: energyFlow 2.6s linear infinite;
+      }
+      .trunk-flow {
+        stroke-dasharray: 22 36;
+        animation: energyFlow 3.2s linear infinite;
+      }
+      .nexus-pulse {
+        animation: nexusPulse 2.8s ease-in-out infinite;
+      }
+      .star-twinkle {
+        animation: twinkle 4s ease-in-out infinite;
+      }
+      @keyframes drawBranch {
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes energyFlow {
+        from { stroke-dashoffset: 116; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes nexusPulse {
+        0%, 100% { opacity: 0.75; }
+        50% { opacity: 1; }
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.2; }
+        50% { opacity: 0.9; }
+      }
+    </style>
+  </defs>
+
+  <!-- Cosmic Void & Nebulae -->
+  <rect width="1120" height="903" fill="url(#bg-void)" rx="16"/>
+  <ellipse cx="560" cy="288.96" rx="460" ry="260" fill="url(#nebula-emerald)"/>
+  <ellipse cx="560" cy="650.16" rx="420" ry="240" fill="url(#nebula-gold)"/>
+
+  <!-- Starfield -->
+  <g><circle cx="352" cy="232" r="1.82" fill="#e2e8f0" opacity="0.77" class="star-twinkle" style="animation-delay:3.62s;animation-duration:4.84s"/><circle cx="679" cy="239" r="1.85" fill="#e2e8f0" opacity="0.64"/><circle cx="819" cy="517" r="1.23" fill="#e2e8f0" opacity="0.54"/><circle cx="591" cy="114" r="1.68" fill="#e2e8f0" opacity="0.62" class="star-twinkle" style="animation-delay:4.20s;animation-duration:5.68s"/><circle cx="776" cy="156" r="1.06" fill="#e2e8f0" opacity="0.38"/><circle cx="52" cy="576" r="1.60" fill="#e2e8f0" opacity="0.45"/><circle cx="428" cy="669" r="1.29" fill="#e2e8f0" opacity="0.48" class="star-twinkle" style="animation-delay:2.94s;animation-duration:5.27s"/><circle cx="588" cy="503" r="1.18" fill="#e2e8f0" opacity="0.81"/><circle cx="221" cy="680" r="1.11" fill="#e2e8f0" opacity="0.66"/><circle cx="1111" cy="860" r="1.84" fill="#e2e8f0" opacity="0.54" class="star-twinkle" style="animation-delay:2.49s;animation-duration:4.50s"/><circle cx="507" cy="18" r="1.11" fill="#e2e8f0" opacity="0.86"/><circle cx="529" cy="488" r="0.56" fill="#e2e8f0" opacity="0.41"/><circle cx="318" cy="806" r="1.56" fill="#e2e8f0" opacity="0.34" class="star-twinkle" style="animation-delay:1.42s;animation-duration:6.39s"/><circle cx="246" cy="374" r="0.70" fill="#e2e8f0" opacity="0.29"/><circle cx="517" cy="58" r="1.81" fill="#e2e8f0" opacity="0.67"/><circle cx="719" cy="825" r="0.65" fill="#e2e8f0" opacity="0.81" class="star-twinkle" style="animation-delay:3.94s;animation-duration:3.45s"/><circle cx="353" cy="550" r="0.82" fill="#e2e8f0" opacity="0.36"/><circle cx="517" cy="93" r="1.51" fill="#e2e8f0" opacity="0.76"/><circle cx="914" cy="332" r="1.07" fill="#e2e8f0" opacity="0.35" class="star-twinkle" style="animation-delay:0.28s;animation-duration:4.36s"/><circle cx="556" cy="411" r="1.13" fill="#e2e8f0" opacity="0.58"/><circle cx="521" cy="386" r="1.42" fill="#e2e8f0" opacity="0.39"/><circle cx="630" cy="261" r="0.70" fill="#e2e8f0" opacity="0.59" class="star-twinkle" style="animation-delay:3.92s;animation-duration:3.34s"/><circle cx="241" cy="630" r="1.62" fill="#e2e8f0" opacity="0.46"/><circle cx="1056" cy="51" r="0.55" fill="#e2e8f0" opacity="0.47"/><circle cx="84" cy="621" r="1.22" fill="#e2e8f0" opacity="0.39" class="star-twinkle" style="animation-delay:1.71s;animation-duration:5.33s"/><circle cx="912" cy="419" r="0.66" fill="#e2e8f0" opacity="0.59"/><circle cx="683" cy="203" r="1.29" fill="#e2e8f0" opacity="0.46"/><circle cx="744" cy="895" r="0.66" fill="#e2e8f0" opacity="0.48" class="star-twinkle" style="animation-delay:2.43s;animation-duration:5.66s"/><circle cx="618" cy="252" r="1.72" fill="#e2e8f0" opacity="0.41"/><circle cx="842" cy="831" r="1.17" fill="#e2e8f0" opacity="0.73"/><circle cx="608" cy="537" r="1.65" fill="#e2e8f0" opacity="0.78" class="star-twinkle" style="animation-delay:3.56s;animation-duration:6.72s"/><circle cx="791" cy="235" r="0.73" fill="#e2e8f0" opacity="0.61"/><circle cx="823" cy="498" r="0.73" fill="#e2e8f0" opacity="0.56"/><circle cx="829" cy="777" r="1.75" fill="#e2e8f0" opacity="0.40" class="star-twinkle" style="animation-delay:1.04s;animation-duration:6.32s"/><circle cx="515" cy="130" r="1.89" fill="#e2e8f0" opacity="0.90"/><circle cx="879" cy="503" r="1.41" fill="#e2e8f0" opacity="0.84"/><circle cx="809" cy="522" r="1.75" fill="#e2e8f0" opacity="0.67" class="star-twinkle" style="animation-delay:3.06s;animation-duration:6.23s"/><circle cx="268" cy="431" r="1.24" fill="#e2e8f0" opacity="0.39"/><circle cx="666" cy="822" r="1.89" fill="#e2e8f0" opacity="0.57"/><circle cx="804" cy="879" r="0.64" fill="#e2e8f0" opacity="0.89" class="star-twinkle" style="animation-delay:1.61s;animation-duration:5.34s"/><circle cx="875" cy="46" r="1.05" fill="#e2e8f0" opacity="0.81"/><circle cx="125" cy="124" r="1.26" fill="#e2e8f0" opacity="0.31"/><circle cx="346" cy="645" r="1.60" fill="#e2e8f0" opacity="0.26" class="star-twinkle" style="animation-delay:4.49s;animation-duration:4.80s"/><circle cx="675" cy="104" r="1.37" fill="#e2e8f0" opacity="0.54"/><circle cx="1006" cy="29" r="1.87" fill="#e2e8f0" opacity="0.75"/><circle cx="486" cy="600" r="0.78" fill="#e2e8f0" opacity="0.69" class="star-twinkle" style="animation-delay:0.60s;animation-duration:6.11s"/><circle cx="832" cy="866" r="0.70" fill="#e2e8f0" opacity="0.27"/><circle cx="1014" cy="632" r="0.77" fill="#e2e8f0" opacity="0.54"/><circle cx="532" cy="444" r="1.13" fill="#e2e8f0" opacity="0.55" class="star-twinkle" style="animation-delay:0.60s;animation-duration:4.20s"/><circle cx="352" cy="225" r="0.95" fill="#e2e8f0" opacity="0.32"/><circle cx="450" cy="188" r="0.77" fill="#e2e8f0" opacity="0.28"/><circle cx="1005" cy="192" r="0.95" fill="#e2e8f0" opacity="0.51" class="star-twinkle" style="animation-delay:0.84s;animation-duration:3.50s"/><circle cx="145" cy="643" r="1.77" fill="#e2e8f0" opacity="0.38"/><circle cx="578" cy="756" r="0.60" fill="#e2e8f0" opacity="0.43"/><circle cx="754" cy="668" r="0.75" fill="#e2e8f0" opacity="0.50" class="star-twinkle" style="animation-delay:4.79s;animation-duration:5.19s"/><circle cx="694" cy="642" r="0.90" fill="#e2e8f0" opacity="0.81"/><circle cx="587" cy="465" r="0.86" fill="#e2e8f0" opacity="0.86"/><circle cx="511" cy="800" r="0.81" fill="#e2e8f0" opacity="0.43" class="star-twinkle" style="animation-delay:1.21s;animation-duration:6.89s"/><circle cx="751" cy="603" r="1.65" fill="#e2e8f0" opacity="0.89"/><circle cx="508" cy="794" r="1.71" fill="#e2e8f0" opacity="0.33"/><circle cx="523" cy="533" r="1.06" fill="#e2e8f0" opacity="0.90" class="star-twinkle" style="animation-delay:0.39s;animation-duration:5.55s"/><circle cx="433" cy="382" r="0.96" fill="#e2e8f0" opacity="0.59"/><circle cx="842" cy="826" r="1.29" fill="#e2e8f0" opacity="0.79"/><circle cx="596" cy="529" r="1.01" fill="#e2e8f0" opacity="0.27" class="star-twinkle" style="animation-delay:0.05s;animation-duration:3.30s"/><circle cx="831" cy="30" r="0.69" fill="#e2e8f0" opacity="0.46"/><circle cx="364" cy="628" r="1.52" fill="#e2e8f0" opacity="0.75"/><circle cx="879" cy="575" r="0.62" fill="#e2e8f0" opacity="0.51" class="star-twinkle" style="animation-delay:1.17s;animation-duration:5.94s"/><circle cx="885" cy="55" r="1.85" fill="#e2e8f0" opacity="0.57"/><circle cx="111" cy="901" r="1.01" fill="#e2e8f0" opacity="0.76"/><circle cx="110" cy="119" r="1.32" fill="#e2e8f0" opacity="0.62" class="star-twinkle" style="animation-delay:2.65s;animation-duration:6.97s"/><circle cx="292" cy="154" r="1.71" fill="#e2e8f0" opacity="0.79"/><circle cx="1106" cy="836" r="0.85" fill="#e2e8f0" opacity="0.34"/><circle cx="971" cy="136" r="1.57" fill="#e2e8f0" opacity="0.69" class="star-twinkle" style="animation-delay:1.31s;animation-duration:3.58s"/><circle cx="643" cy="342" r="1.46" fill="#e2e8f0" opacity="0.46"/><circle cx="879" cy="867" r="1.34" fill="#e2e8f0" opacity="0.80"/><circle cx="807" cy="414" r="0.91" fill="#e2e8f0" opacity="0.39" class="star-twinkle" style="animation-delay:4.83s;animation-duration:5.52s"/><circle cx="498" cy="839" r="1.32" fill="#e2e8f0" opacity="0.26"/><circle cx="534" cy="213" r="1.26" fill="#e2e8f0" opacity="0.25"/><circle cx="16" cy="411" r="0.72" fill="#e2e8f0" opacity="0.61" class="star-twinkle" style="animation-delay:1.01s;animation-duration:5.56s"/><circle cx="660" cy="276" r="0.98" fill="#e2e8f0" opacity="0.29"/><circle cx="648" cy="459" r="1.59" fill="#e2e8f0" opacity="0.85"/><circle cx="137" cy="868" r="0.91" fill="#e2e8f0" opacity="0.28" class="star-twinkle" style="animation-delay:2.30s;animation-duration:4.46s"/><circle cx="353" cy="81" r="1.86" fill="#e2e8f0" opacity="0.29"/><circle cx="25" cy="34" r="1.82" fill="#e2e8f0" opacity="0.51"/><circle cx="969" cy="112" r="1.81" fill="#e2e8f0" opacity="0.88" class="star-twinkle" style="animation-delay:4.75s;animation-duration:3.24s"/><circle cx="894" cy="104" r="0.66" fill="#e2e8f0" opacity="0.67"/><circle cx="20" cy="424" r="0.54" fill="#e2e8f0" opacity="0.75"/><circle cx="827" cy="182" r="1.80" fill="#e2e8f0" opacity="0.74" class="star-twinkle" style="animation-delay:3.19s;animation-duration:3.65s"/><circle cx="1110" cy="529" r="1.26" fill="#e2e8f0" opacity="0.74"/><circle cx="123" cy="333" r="1.12" fill="#e2e8f0" opacity="0.55"/><circle cx="641" cy="0" r="1.14" fill="#e2e8f0" opacity="0.41" class="star-twinkle" style="animation-delay:0.87s;animation-duration:5.60s"/><circle cx="315" cy="327" r="1.43" fill="#e2e8f0" opacity="0.31"/><circle cx="984" cy="545" r="0.60" fill="#e2e8f0" opacity="0.30"/><circle cx="572" cy="577" r="1.15" fill="#e2e8f0" opacity="0.27" class="star-twinkle" style="animation-delay:3.90s;animation-duration:4.73s"/><circle cx="726" cy="585" r="1.27" fill="#e2e8f0" opacity="0.41"/><circle cx="495" cy="746" r="1.89" fill="#e2e8f0" opacity="0.66"/><circle cx="273" cy="230" r="1.79" fill="#e2e8f0" opacity="0.45" class="star-twinkle" style="animation-delay:3.93s;animation-duration:3.23s"/><circle cx="912" cy="4" r="0.62" fill="#e2e8f0" opacity="0.43"/><circle cx="747" cy="329" r="1.06" fill="#e2e8f0" opacity="0.28"/><circle cx="1007" cy="32" r="1.67" fill="#e2e8f0" opacity="0.61" class="star-twinkle" style="animation-delay:1.62s;animation-duration:6.58s"/><circle cx="1019" cy="489" r="1.05" fill="#e2e8f0" opacity="0.61"/><circle cx="496" cy="767" r="0.81" fill="#e2e8f0" opacity="0.47"/><circle cx="1044" cy="546" r="0.78" fill="#e2e8f0" opacity="0.83" class="star-twinkle" style="animation-delay:0.37s;animation-duration:3.94s"/><circle cx="554" cy="116" r="0.74" fill="#e2e8f0" opacity="0.48"/><circle cx="1066" cy="399" r="1.65" fill="#e2e8f0" opacity="0.45"/><circle cx="979" cy="287" r="1.87" fill="#e2e8f0" opacity="0.61" class="star-twinkle" style="animation-delay:2.21s;animation-duration:5.88s"/><circle cx="748" cy="108" r="1.80" fill="#e2e8f0" opacity="0.67"/><circle cx="1115" cy="696" r="0.80" fill="#e2e8f0" opacity="0.31"/><circle cx="824" cy="159" r="0.55" fill="#e2e8f0" opacity="0.88" class="star-twinkle" style="animation-delay:1.10s;animation-duration:5.16s"/><circle cx="141" cy="771" r="0.90" fill="#e2e8f0" opacity="0.81"/></g>
+
+  <!-- Header -->
+  <text x="560" y="38" text-anchor="middle" fill="#fef08a" font-size="20" font-weight="800" letter-spacing="3.5" filter="url(#glow)">MULTIVERSE OF CODE</text>
+  <text x="560" y="58" text-anchor="middle" fill="#94a3b8" font-size="11.5" letter-spacing="0.6">Sacred Timeline &amp; Branching Realities · 11 Universes · 861 Commits · ★1</text>
+
+  <!-- Yggdrasil Roots & Crown -->
+  <g opacity="0.65" filter="url(#glow)">
+    <path d="M 560 798 C 525 833, 450 853, 350 878" fill="none" stroke="url(#sacred-trunk)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 560 798 C 595 833, 670 853, 770 878" fill="none" stroke="url(#sacred-trunk)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 560 788 C 540 843, 500 873, 445 893" fill="none" stroke="url(#sacred-trunk)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 560 788 C 580 843, 620 873, 675 893" fill="none" stroke="url(#sacred-trunk)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 560 120 C 530 85, 465 65, 370 48" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 560 120 C 590 85, 655 65, 750 48" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 560 128 C 542 90, 512 65, 470 38" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 560 128 C 578 90, 608 65, 650 38" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 560 120 L 560 35" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sacred Timeline Central Trunk -->
+  <line x1="560" y1="798" x2="560" y2="120" stroke="url(#sacred-trunk)" stroke-width="10" stroke-linecap="round" opacity="0.28" filter="url(#trunk-glow)"/>
+  <line x1="560" y1="798" x2="560" y2="120" stroke="url(#sacred-trunk)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 560 798 Q 569 773.8, 560 749.6 Q 551 725.4, 560 701.1 Q 569 676.9, 560 652.7 Q 551 628.5, 560 604.3 Q 569 580.1, 560 555.9 Q 551 531.6, 560 507.4 Q 569 483.2, 560 459.0 Q 551 434.8, 560 410.6 Q 569 386.4, 560 362.1 Q 551 337.9, 560 313.7 Q 569 289.5, 560 265.3 Q 551 241.1, 560 216.9 Q 569 192.6, 560 168.4 Q 551 144.2, 560 120.0" fill="none" stroke="#fde68a" stroke-width="1.4" opacity="0.65"/>
+  <path d="M 560 798 Q 551 773.8, 560 749.6 Q 569 725.4, 560 701.1 Q 551 676.9, 560 652.7 Q 569 628.5, 560 604.3 Q 551 580.1, 560 555.9 Q 569 531.6, 560 507.4 Q 551 483.2, 560 459.0 Q 569 434.8, 560 410.6 Q 551 386.4, 560 362.1 Q 569 337.9, 560 313.7 Q 551 289.5, 560 265.3 Q 569 241.1, 560 216.9 Q 551 192.6, 560 168.4 Q 569 144.2, 560 120.0" fill="none" stroke="#34d399" stroke-width="1.4" opacity="0.65"/>
+  <line x1="560" y1="798" x2="560" y2="120" stroke="#ffffff" stroke-width="2" stroke-linecap="round" class="trunk-flow" opacity="0.75"/>
+
+  <!-- Branching Universes -->
+  
+      <g class="universe-branch">
+        <!-- Soft aura -->
+        <path d="M 560 758 C 486.6 752.0, 426.1 724.0, 344.0 734.0" fill="none" stroke="#38bdf8" stroke-width="10.3" stroke-linecap="round" opacity="0.18" filter="url(#glow)"/>
+        <!-- Secondary tendril -->
+        <path d="M 442.7 737.8 Q 418.7 715.8, 390.7 711.8" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+        <circle cx="390.7" cy="711.8" r="2" fill="#38bdf8" opacity="0.7"/>
+        <!-- Main universe branch -->
+        <path d="M 560 758 C 486.6 752.0, 426.1 724.0, 344.0 734.0" fill="none" stroke="#38bdf8" stroke-width="5.3" stroke-linecap="round" opacity="0.68" class="draw-branch" style="animation-delay:0.00s"/>
+        
+        <!-- Nexus point on Sacred Timeline -->
+        <polygon points="560,753 565,758 560,763 555,758" fill="#fef08a" stroke="#f59e0b" stroke-width="1" filter="url(#glow)"/>
+        <!-- Skill nodes -->
+        <circle cx="500.6" cy="749.1" r="3.4" fill="#38bdf8" stroke="#030612" stroke-width="1.2" opacity="0.95"/>
+        <!-- Terminal Universe Orb -->
+        <circle cx="344.0" cy="734.0" r="5" fill="#38bdf8" filter="url(#glow)" class="" opacity="1"/>
+        <circle cx="344.0" cy="734.0" r="2.4" fill="#ffffff" opacity="0.95"/>
+        <!-- Repo label -->
+        <text x="330.0" y="731.0" text-anchor="end" fill="#f8fafc" font-size="13.5" font-weight="700" letter-spacing="0.2">Project-Loom</text>
+        <text x="330.0" y="746.0" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="500">TypeScript · 216 commits · ★1 · QUIET</text>
+      </g>
+    
+  
+      <g class="universe-branch">
+        <!-- Soft aura -->
+        <path d="M 560 700 C 630.7 694.0, 689.0 666.0, 768.0 676.0" fill="none" stroke="#38bdf8" stroke-width="9.8" stroke-linecap="round" opacity="0.18" filter="url(#glow)"/>
+        <!-- Secondary tendril -->
+        <path d="M 672.9 679.8 Q 696.9 657.8, 724.9 653.8" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+        <circle cx="724.9" cy="653.8" r="2" fill="#38bdf8" opacity="0.7"/>
+        <!-- Main universe branch -->
+        <path d="M 560 700 C 630.7 694.0, 689.0 666.0, 768.0 676.0" fill="none" stroke="#38bdf8" stroke-width="4.76" stroke-linecap="round" opacity="0.68" class="draw-branch" style="animation-delay:0.09s"/>
+        
+        <!-- Nexus point on Sacred Timeline -->
+        <polygon points="560,695 565,700 560,705 555,700" fill="#fef08a" stroke="#f59e0b" stroke-width="1" filter="url(#glow)"/>
+        <!-- Skill nodes -->
+        <circle cx="617.2" cy="691.1" r="3.4" fill="#38bdf8" stroke="#030612" stroke-width="1.2" opacity="0.95"/>
+        <!-- Terminal Universe Orb -->
+        <circle cx="768.0" cy="676.0" r="5" fill="#38bdf8" filter="url(#glow)" class="" opacity="1"/>
+        <circle cx="768.0" cy="676.0" r="2.4" fill="#ffffff" opacity="0.95"/>
+        <!-- Repo label -->
+        <text x="782.0" y="673.0" text-anchor="start" fill="#f8fafc" font-size="13.5" font-weight="700" letter-spacing="0.2">ClassCanvas-Configurable-Tuition-Learning-Platform</text>
+        <text x="782.0" y="688.0" text-anchor="start" fill="#94a3b8" font-size="10.5" font-weight="500">TypeScript · 80 commits · QUIET</text>
+      </g>
+    
+  
+      <g class="universe-branch">
+        <!-- Soft aura -->
+        <path d="M 560 642 C 493.7 636.0, 439.1 608.0, 365.0 618.0" fill="none" stroke="#38bdf8" stroke-width="8.8" stroke-linecap="round" opacity="0.18" filter="url(#glow)"/>
+        <!-- Secondary tendril -->
+        <path d="M 454.1 621.8 Q 430.1 599.8, 402.1 595.8" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+        <circle cx="402.1" cy="595.8" r="2" fill="#38bdf8" opacity="0.7"/>
+        <!-- Main universe branch -->
+        <path d="M 560 642 C 493.7 636.0, 439.1 608.0, 365.0 618.0" fill="none" stroke="#38bdf8" stroke-width="3.84" stroke-linecap="round" opacity="0.68" class="draw-branch" style="animation-delay:0.18s"/>
+        
+        <!-- Nexus point on Sacred Timeline -->
+        <polygon points="560,637 565,642 560,647 555,642" fill="#fef08a" stroke="#f59e0b" stroke-width="1" filter="url(#glow)"/>
+        <!-- Skill nodes -->
+        <circle cx="506.4" cy="633.1" r="3.4" fill="#38bdf8" stroke="#030612" stroke-width="1.2" opacity="0.95"/>
+        <!-- Terminal Universe Orb -->
+        <circle cx="365.0" cy="618.0" r="5" fill="#38bdf8" filter="url(#glow)" class="" opacity="1"/>
+        <circle cx="365.0" cy="618.0" r="2.4" fill="#ffffff" opacity="0.95"/>
+        <!-- Repo label -->
+        <text x="351.0" y="615.0" text-anchor="end" fill="#f8fafc" font-size="13.5" font-weight="700" letter-spacing="0.2">lucid-observatory</text>
+        <text x="351.0" y="630.0" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="500">TypeScript · 18 commits · QUIET</text>
+      </g>
+    
+  
+      <g class="universe-branch">
+        <!-- Soft aura -->
+        <path d="M 560 584 C 634.5 578.0, 695.8 550.0, 779.0 560.0" fill="none" stroke="#34d399" stroke-width="10.3" stroke-linecap="round" opacity="0.18" filter="url(#glow)"/>
+        <!-- Secondary tendril -->
+        <path d="M 678.9 563.8 Q 702.9 541.8, 730.9 537.8" fill="none" stroke="#34d399" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+        <circle cx="730.9" cy="537.8" r="2" fill="#34d399" opacity="0.7"/>
+        <!-- Main universe branch -->
+        <path d="M 560 584 C 634.5 578.0, 695.8 550.0, 779.0 560.0" fill="none" stroke="#34d399" stroke-width="5.3" stroke-linecap="round" opacity="0.68" class="draw-branch" style="animation-delay:0.27s"/>
+        
+        <!-- Nexus point on Sacred Timeline -->
+        <polygon points="560,579 565,584 560,589 555,584" fill="#fef08a" stroke="#f59e0b" stroke-width="1" filter="url(#glow)"/>
+        <!-- Skill nodes -->
+        <circle cx="620.2" cy="575.1" r="3.4" fill="#34d399" stroke="#030612" stroke-width="1.2" opacity="0.95"/>
+        <!-- Terminal Universe Orb -->
+        <circle cx="779.0" cy="560.0" r="5" fill="#34d399" filter="url(#glow)" class="" opacity="1"/>
+        <circle cx="779.0" cy="560.0" r="2.4" fill="#ffffff" opacity="0.95"/>
+        <!-- Repo label -->
+        <text x="793.0" y="557.0" text-anchor="start" fill="#f8fafc" font-size="13.5" font-weight="700" letter-spacing="0.2">Texas-Air-Quality-E-STGCN-Spatio-Temporal-Graph-AI-Workstation</text>
+        <text x="793.0" y="572.0" text-anchor="start" fill="#94a3b8" font-size="10.5" font-weight="500">Jupyter Notebook · 296 commits · QUIET</text>
+      </g>
+    
+  
+      <g class="universe-branch">
+        <!-- Soft aura -->
+        <path d="M 560 526 C 495.7 520.0, 442.8 492.0, 371.0 502.0" fill="none" stroke="#fb7185" stroke-width="8.5" stroke-linecap="round" opacity="0.18" filter="url(#glow)"/>
+        <!-- Secondary tendril -->
+        <path d="M 457.4 505.8 Q 433.4 483.8, 405.4 479.8" fill="none" stroke="#fb7185" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+        <circle cx="405.4" cy="479.8" r="2" fill="#fb7185" opacity="0.7"/>
+        <!-- Main universe branch -->
+        <path d="M 560 526 C 495.7 520.0, 442.8 492.0, 371.0 502.0" fill="none" stroke="#fb7185" stroke-width="3.46" stroke-linecap="round" opacity="0.95" class="draw-branch" style="animation-delay:0.36s"/>
+        <path d="M 560 526 C 495.7 520.0, 442.8 492.0, 371.0 502.0" fill="none" stroke="#fef08a" stroke-width="1.56" stroke-linecap="round" class="energy-pulse" opacity="0.85"/>
+        <!-- Nexus point on Sacred Timeline -->
+        <polygon points="560,521 565,526 560,531 555,526" fill="#fef08a" stroke="#f59e0b" stroke-width="1" filter="url(#glow)"/>
+        <!-- Skill nodes -->
+        <circle cx="508.0" cy="517.1" r="3.4" fill="#fb7185" stroke="#030612" stroke-width="1.2" opacity="0.95"/>
+        <!-- Terminal Universe Orb -->
+        <circle cx="371.0" cy="502.0" r="6.5" fill="#fb7185" filter="url(#glow)" class="nexus-pulse" opacity="1"/>
+        <circle cx="371.0" cy="502.0" r="2.4" fill="#ffffff" opacity="0.95"/>
+        <!-- Repo label -->
+        <text x="357.0" y="499.0" text-anchor="end" fill="#f8fafc" font-size="13.5" font-weight="700" letter-spacing="0.2">EventMesh-Distributed-Real-Time-Data-Platform</text>
+        <text x="357.0" y="514.0" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="500">Java · 9 commits · ACTIVE</text>
+      </g>
+    
+  
+      <g class="universe-branch">
+        <!-- Soft aura -->
+        <path d="M 560 468 C 631.4 462.0, 690.2 434.0, 770.0 444.0" fill="none" stroke="#4ade80" stroke-width="10.0" stroke-linecap="round" opacity="0.18" filter="url(#glow)"/>
+        <!-- Secondary tendril -->
+        <path d="M 674.0 447.8 Q 698.0 425.8, 726.0 421.8" fill="none" stroke="#4ade80" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+        <circle cx="726.0" cy="421.8" r="2" fill="#4ade80" opacity="0.7"/>
+        <!-- Main universe branch -->
+        <path d="M 560 468 C 631.4 462.0, 690.2 434.0, 770.0 444.0" fill="none" stroke="#4ade80" stroke-width="4.97" stroke-linecap="round" opacity="0.95" class="draw-branch" style="animation-delay:0.45s"/>
+        <path d="M 560 468 C 631.4 462.0, 690.2 434.0, 770.0 444.0" fill="none" stroke="#fef08a" stroke-width="2.24" stroke-linecap="round" class="energy-pulse" opacity="0.85"/>
+        <!-- Nexus point on Sacred Timeline -->
+        <polygon points="560,463 565,468 560,473 555,468" fill="#fef08a" stroke="#f59e0b" stroke-width="1" filter="url(#glow)"/>
+        <!-- Skill nodes -->
+        <circle cx="617.8" cy="459.1" r="3.4" fill="#4ade80" stroke="#030612" stroke-width="1.2" opacity="0.95"/>
+        <!-- Terminal Universe Orb -->
+        <circle cx="770.0" cy="444.0" r="6.5" fill="#4ade80" filter="url(#glow)" class="nexus-pulse" opacity="1"/>
+        <circle cx="770.0" cy="444.0" r="2.4" fill="#ffffff" opacity="0.95"/>
+        <!-- Repo label -->
+        <text x="784.0" y="441.0" text-anchor="start" fill="#f8fafc" font-size="13.5" font-weight="700" letter-spacing="0.2">Arlington-Live</text>
+        <text x="784.0" y="456.0" text-anchor="start" fill="#94a3b8" font-size="10.5" font-weight="500">Python · 111 commits · ACTIVE</text>
+      </g>
+    
+  
+      <g class="universe-branch">
+        <!-- Soft aura -->
+        <path d="M 560 410 C 489.3 404.0, 431.0 376.0, 352.0 386.0" fill="none" stroke="#4ade80" stroke-width="9.9" stroke-linecap="round" opacity="0.18" filter="url(#glow)"/>
+        <!-- Secondary tendril -->
+        <path d="M 447.1 389.8 Q 423.1 367.8, 395.1 363.8" fill="none" stroke="#4ade80" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+        <circle cx="395.1" cy="363.8" r="2" fill="#4ade80" opacity="0.7"/>
+        <!-- Main universe branch -->
+        <path d="M 560 410 C 489.3 404.0, 431.0 376.0, 352.0 386.0" fill="none" stroke="#4ade80" stroke-width="4.9" stroke-linecap="round" opacity="0.95" class="draw-branch" style="animation-delay:0.54s"/>
+        <path d="M 560 410 C 489.3 404.0, 431.0 376.0, 352.0 386.0" fill="none" stroke="#fef08a" stroke-width="2.21" stroke-linecap="round" class="energy-pulse" opacity="0.85"/>
+        <!-- Nexus point on Sacred Timeline -->
+        <polygon points="560,405 565,410 560,415 555,410" fill="#fef08a" stroke="#f59e0b" stroke-width="1" filter="url(#glow)"/>
+        <!-- Skill nodes -->
+        <circle cx="502.8" cy="401.1" r="3.4" fill="#4ade80" stroke="#030612" stroke-width="1.2" opacity="0.95"/>
+        <!-- Terminal Universe Orb -->
+        <circle cx="352.0" cy="386.0" r="6.5" fill="#4ade80" filter="url(#glow)" class="nexus-pulse" opacity="1"/>
+        <circle cx="352.0" cy="386.0" r="2.4" fill="#ffffff" opacity="0.95"/>
+        <!-- Repo label -->
+        <text x="338.0" y="383.0" text-anchor="end" fill="#f8fafc" font-size="13.5" font-weight="700" letter-spacing="0.2">OTT-Intelligence-Platform</text>
+        <text x="338.0" y="398.0" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="500">Python · 100 commits · ACTIVE</text>
+      </g>
+    
+  
+      <g class="universe-branch">
+        <!-- Soft aura -->
+        <path d="M 560 352 C 624.6 346.0, 677.8 318.0, 750.0 328.0" fill="none" stroke="#38bdf8" stroke-width="8.6" stroke-linecap="round" opacity="0.18" filter="url(#glow)"/>
+        <!-- Secondary tendril -->
+        <path d="M 663.1 331.8 Q 687.1 309.8, 715.1 305.8" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+        <circle cx="715.1" cy="305.8" r="2" fill="#38bdf8" opacity="0.7"/>
+        <!-- Main universe branch -->
+        <path d="M 560 352 C 624.6 346.0, 677.8 318.0, 750.0 328.0" fill="none" stroke="#38bdf8" stroke-width="3.61" stroke-linecap="round" opacity="0.95" class="draw-branch" style="animation-delay:0.63s"/>
+        <path d="M 560 352 C 624.6 346.0, 677.8 318.0, 750.0 328.0" fill="none" stroke="#fef08a" stroke-width="1.62" stroke-linecap="round" class="energy-pulse" opacity="0.85"/>
+        <!-- Nexus point on Sacred Timeline -->
+        <polygon points="560,347 565,352 560,357 555,352" fill="#fef08a" stroke="#f59e0b" stroke-width="1" filter="url(#glow)"/>
+        <!-- Skill nodes -->
+        <circle cx="612.3" cy="343.1" r="3.4" fill="#38bdf8" stroke="#030612" stroke-width="1.2" opacity="0.95"/>
+        <!-- Terminal Universe Orb -->
+        <circle cx="750.0" cy="328.0" r="6.5" fill="#38bdf8" filter="url(#glow)" class="nexus-pulse" opacity="1"/>
+        <circle cx="750.0" cy="328.0" r="2.4" fill="#ffffff" opacity="0.95"/>
+        <!-- Repo label -->
+        <text x="764.0" y="325.0" text-anchor="start" fill="#f8fafc" font-size="13.5" font-weight="700" letter-spacing="0.2">Bridge</text>
+        <text x="764.0" y="340.0" text-anchor="start" fill="#94a3b8" font-size="10.5" font-weight="500">TypeScript · 12 commits · ACTIVE</text>
+      </g>
+    
+  
+      <g class="universe-branch">
+        <!-- Soft aura -->
+        <path d="M 560 294 C 496.4 288.0, 444.1 260.0, 373.0 270.0" fill="none" stroke="#38bdf8" stroke-width="8.4" stroke-linecap="round" opacity="0.18" filter="url(#glow)"/>
+        <!-- Secondary tendril -->
+        <path d="M 458.5 273.8 Q 434.5 251.8, 406.5 247.8" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+        <circle cx="406.5" cy="247.8" r="2" fill="#38bdf8" opacity="0.7"/>
+        <!-- Main universe branch -->
+        <path d="M 560 294 C 496.4 288.0, 444.1 260.0, 373.0 270.0" fill="none" stroke="#38bdf8" stroke-width="3.39" stroke-linecap="round" opacity="0.95" class="draw-branch" style="animation-delay:0.72s"/>
+        <path d="M 560 294 C 496.4 288.0, 444.1 260.0, 373.0 270.0" fill="none" stroke="#fef08a" stroke-width="1.53" stroke-linecap="round" class="energy-pulse" opacity="0.85"/>
+        <!-- Nexus point on Sacred Timeline -->
+        <polygon points="560,289 565,294 560,299 555,294" fill="#fef08a" stroke="#f59e0b" stroke-width="1" filter="url(#glow)"/>
+        <!-- Skill nodes -->
+        <circle cx="508.6" cy="285.1" r="3.4" fill="#38bdf8" stroke="#030612" stroke-width="1.2" opacity="0.95"/>
+        <!-- Terminal Universe Orb -->
+        <circle cx="373.0" cy="270.0" r="6.5" fill="#38bdf8" filter="url(#glow)" class="nexus-pulse" opacity="1"/>
+        <circle cx="373.0" cy="270.0" r="2.4" fill="#ffffff" opacity="0.95"/>
+        <!-- Repo label -->
+        <text x="359.0" y="267.0" text-anchor="end" fill="#f8fafc" font-size="13.5" font-weight="700" letter-spacing="0.2">Halal-Checker</text>
+        <text x="359.0" y="282.0" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="500">TypeScript · 8 commits · ACTIVE</text>
+      </g>
+    
+  
+      <g class="universe-branch">
+        <!-- Soft aura -->
+        <path d="M 560 236 C 619.2 230.0, 667.9 202.0, 734.0 212.0" fill="none" stroke="#34d399" stroke-width="7.6" stroke-linecap="round" opacity="0.18" filter="url(#glow)"/>
+        <!-- Secondary tendril -->
+        <path d="M 654.5 215.8 Q 678.5 193.8, 706.5 189.8" fill="none" stroke="#34d399" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+        <circle cx="706.5" cy="189.8" r="2" fill="#34d399" opacity="0.7"/>
+        <!-- Main universe branch -->
+        <path d="M 560 236 C 619.2 230.0, 667.9 202.0, 734.0 212.0" fill="none" stroke="#34d399" stroke-width="2.61" stroke-linecap="round" opacity="0.95" class="draw-branch" style="animation-delay:0.81s"/>
+        <path d="M 560 236 C 619.2 230.0, 667.9 202.0, 734.0 212.0" fill="none" stroke="#fef08a" stroke-width="1.20" stroke-linecap="round" class="energy-pulse" opacity="0.85"/>
+        <!-- Nexus point on Sacred Timeline -->
+        <polygon points="560,231 565,236 560,241 555,236" fill="#fef08a" stroke="#f59e0b" stroke-width="1" filter="url(#glow)"/>
+        <!-- Skill nodes -->
+        
+        <!-- Terminal Universe Orb -->
+        <circle cx="734.0" cy="212.0" r="6.5" fill="#34d399" filter="url(#glow)" class="nexus-pulse" opacity="1"/>
+        <circle cx="734.0" cy="212.0" r="2.4" fill="#ffffff" opacity="0.95"/>
+        <!-- Repo label -->
+        <text x="748.0" y="209.0" text-anchor="start" fill="#f8fafc" font-size="13.5" font-weight="700" letter-spacing="0.2">RoomMatch</text>
+        <text x="748.0" y="224.0" text-anchor="start" fill="#94a3b8" font-size="10.5" font-weight="500">Code · 1 commits · ACTIVE</text>
+      </g>
+    
+  
+      <g class="universe-branch">
+        <!-- Soft aura -->
+        <path d="M 560 178 C 495.7 172.0, 442.8 144.0, 371.0 154.0" fill="none" stroke="#38bdf8" stroke-width="8.5" stroke-linecap="round" opacity="0.18" filter="url(#glow)"/>
+        <!-- Secondary tendril -->
+        <path d="M 457.4 157.8 Q 433.4 135.8, 405.4 131.8" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+        <circle cx="405.4" cy="131.8" r="2" fill="#38bdf8" opacity="0.7"/>
+        <!-- Main universe branch -->
+        <path d="M 560 178 C 495.7 172.0, 442.8 144.0, 371.0 154.0" fill="none" stroke="#38bdf8" stroke-width="3.51" stroke-linecap="round" opacity="0.95" class="draw-branch" style="animation-delay:0.90s"/>
+        <path d="M 560 178 C 495.7 172.0, 442.8 144.0, 371.0 154.0" fill="none" stroke="#fef08a" stroke-width="1.58" stroke-linecap="round" class="energy-pulse" opacity="0.85"/>
+        <!-- Nexus point on Sacred Timeline -->
+        <polygon points="560,173 565,178 560,183 555,178" fill="#fef08a" stroke="#f59e0b" stroke-width="1" filter="url(#glow)"/>
+        <!-- Skill nodes -->
+        <circle cx="508.0" cy="169.1" r="3.4" fill="#38bdf8" stroke="#030612" stroke-width="1.2" opacity="0.95"/>
+        <!-- Terminal Universe Orb -->
+        <circle cx="371.0" cy="154.0" r="6.5" fill="#38bdf8" filter="url(#glow)" class="nexus-pulse" opacity="1"/>
+        <circle cx="371.0" cy="154.0" r="2.4" fill="#ffffff" opacity="0.95"/>
+        <!-- Repo label -->
+        <text x="357.0" y="151.0" text-anchor="end" fill="#f8fafc" font-size="13.5" font-weight="700" letter-spacing="0.2">ProjectPath-Handshake-Project-Prototype</text>
+        <text x="357.0" y="166.0" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="500">TypeScript · 10 commits · ACTIVE</text>
+      </g>
+    
+
+  <!-- Year Markers -->
+  
+        <g transform="translate(560, 780)">
+          <rect x="-22" y="-9" width="44" height="18" rx="9" fill="#091124" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1"/>
+          <text x="0" y="3.5" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700" letter-spacing="0.8">2026</text>
+        </g>
+      
+
+  <!-- Footer Legend -->
+  <g transform="translate(560, 877)">
+    <circle cx="-250" cy="-4" r="4" fill="#34d399"/>
+    <text x="-240" y="0" fill="#cbd5e1" font-size="10.5">Active (7)</text>
+    <circle cx="-140" cy="-4" r="4" fill="#facc15" opacity="0.7"/>
+    <text x="-130" y="0" fill="#cbd5e1" font-size="10.5">Quiet</text>
+    <circle cx="-55" cy="-4" r="4" fill="#7dd3fc" opacity="0.5"/>
+    <text x="-45" y="0" fill="#cbd5e1" font-size="10.5">Frozen (Archived)</text>
+    <polygon points="85,-8 89,-4 85,0 81,-4" fill="#fef08a"/>
+    <text x="96" y="0" fill="#cbd5e1" font-size="10.5">Nexus (Created)</text>
+    <text x="215" y="0" fill="#64748b" font-size="10.5">Top 11 of 11 · Click to explore</text>
+  </g>
+</svg>
