@@ -183,17 +183,49 @@ const zoomBehavior = d3
   });
 svg.call(zoomBehavior);
 
+function cubicAt(p0, p1, p2, p3, t) {
+  const u = 1 - t;
+  const tt = t * t;
+  const uu = u * u;
+  const uuu = uu * u;
+  const ttt = tt * t;
+  return {
+    x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
+    y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y
+  };
+}
+
+function buildTaperedBough(p0, p1, p2, p3, startWidth, endWidth, steps = 14) {
+  const leftPts = [];
+  const rightPts = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const pt = cubicAt(p0, p1, p2, p3, t);
+    const ptNext = cubicAt(p0, p1, p2, p3, Math.min(1, t + 0.01));
+    const ptPrev = cubicAt(p0, p1, p2, p3, Math.max(0, t - 0.01));
+    const dx = ptNext.x - ptPrev.x;
+    const dy = ptNext.y - ptPrev.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len;
+    const ny = dx / len;
+    const halfW = (startWidth * (1 - t) + endWidth * t) / 2;
+    leftPts.push(`${(pt.x + nx * halfW).toFixed(1)},${(pt.y + ny * halfW).toFixed(1)}`);
+    rightPts.unshift(`${(pt.x - nx * halfW).toFixed(1)},${(pt.y - ny * halfW).toFixed(1)}`);
+  }
+  return `M ${leftPts.join(" L ")} L ${rightPts.join(" L ")} Z`;
+}
+
 function renderTree() {
   updateStats();
   const visible = getFilteredRepos();
   zoomLayer.selectAll("*").remove();
 
-  const width = 1200;
-  const rowStep = 64;
-  const height = Math.max(760, 260 + visible.length * rowStep);
+  const width = 1280;
+  const rowStep = 66;
+  const height = Math.max(820, 290 + visible.length * rowStep);
   const cx = width / 2;
-  const trunkTopY = 90;
-  const trunkBottomY = height - 90;
+  const trunkTopY = 125;
+  const trunkBottomY = height - 125;
 
   // Defs for glow
   const defs = zoomLayer.append("defs");
@@ -204,8 +236,9 @@ function renderTree() {
     .attr("y1", "100%")
     .attr("x2", "0%")
     .attr("y2", "0%");
-  grad.append("stop").attr("offset", "0%").attr("stop-color", "#f59e0b");
-  grad.append("stop").attr("offset", "50%").attr("stop-color", "#fef08a");
+  grad.append("stop").attr("offset", "0%").attr("stop-color", "#d97706");
+  grad.append("stop").attr("offset", "40%").attr("stop-color", "#f59e0b");
+  grad.append("stop").attr("offset", "72%").attr("stop-color", "#fef08a");
   grad.append("stop").attr("offset", "100%").attr("stop-color", "#34d399");
 
   const filter = defs
@@ -223,65 +256,107 @@ function renderTree() {
   merge.append("feMergeNode").attr("in", "blur");
   merge.append("feMergeNode").attr("in", "SourceGraphic");
 
-  // Subtle background stars
+  // Cosmic starfield
   const starGroup = zoomLayer.append("g");
-  for (let i = 0; i < 95; i++) {
-    const sx = ((i * 197) % width);
-    const sy = ((i * 313) % height);
+  for (let i = 0; i < 120; i++) {
+    const sx = (i * 211) % width;
+    const sy = (i * 337) % height;
     starGroup
       .append("circle")
       .attr("cx", sx)
       .attr("cy", sy)
-      .attr("r", (i % 3) * 0.6 + 0.6)
-      .attr("fill", "#e2e8f0")
-      .attr("opacity", 0.25 + (i % 5) * 0.12);
+      .attr("r", (i % 3) * 0.55 + 0.55)
+      .attr("fill", i % 4 === 0 ? "#fef08a" : "#e2e8f0")
+      .attr("opacity", 0.22 + (i % 5) * 0.12);
   }
 
-  // Yggdrasil roots & crown
-  const rootPaths = [
-    `M ${cx} ${trunkBottomY} C ${cx - 40} ${trunkBottomY + 35}, ${cx - 120} ${trunkBottomY + 55}, ${cx - 220} ${trunkBottomY + 75}`,
-    `M ${cx} ${trunkBottomY} C ${cx + 40} ${trunkBottomY + 35}, ${cx + 120} ${trunkBottomY + 55}, ${cx + 220} ${trunkBottomY + 75}`,
-    `M ${cx} ${trunkTopY} C ${cx - 35} ${trunkTopY - 30}, ${cx - 100} ${trunkTopY - 55}, ${cx - 190} ${trunkTopY - 70}`,
-    `M ${cx} ${trunkTopY} C ${cx + 35} ${trunkTopY - 30}, ${cx + 100} ${trunkTopY - 55}, ${cx + 190} ${trunkTopY - 70}`
+  // Yggdrasil tapered roots
+  const rootConfigs = [
+    { dx: -260, dy: 82, c1x: -35, c1y: 45, c2x: -135, c2y: 60, w: 6 },
+    { dx: 260, dy: 82, c1x: 35, c1y: 45, c2x: 135, c2y: 60, w: 6 },
+    { dx: -165, dy: 100, c1x: -20, c1y: 52, c2x: -80, c2y: 78, w: 4 },
+    { dx: 165, dy: 100, c1x: 20, c1y: 52, c2x: 80, c2y: 78, w: 4 },
+    { dx: -75, dy: 112, c1x: -12, c1y: 55, c2x: -38, c2y: 88, w: 2.8 },
+    { dx: 75, dy: 112, c1x: 12, c1y: 55, c2x: 38, c2y: 88, w: 2.8 }
   ];
-  rootPaths.forEach((d) => {
+  rootConfigs.forEach((rc) => {
+    const poly = buildTaperedBough(
+      { x: cx, y: trunkBottomY - 6 },
+      { x: cx + rc.c1x, y: trunkBottomY + rc.c1y },
+      { x: cx + rc.c2x, y: trunkBottomY + rc.c2y },
+      { x: cx + rc.dx, y: trunkBottomY + rc.dy },
+      rc.w,
+      0.6,
+      10
+    );
     zoomLayer
       .append("path")
-      .attr("d", d)
-      .attr("fill", "none")
-      .attr("stroke", "url(#d3-sacred-trunk)")
-      .attr("stroke-width", 2.2)
-      .attr("opacity", 0.65)
+      .attr("d", poly)
+      .attr("fill", "url(#d3-sacred-trunk)")
+      .attr("opacity", 0.68)
       .attr("filter", "url(#d3-glow)");
   });
 
-  // Sacred Timeline Central Trunk
+  // Crown canopy filaments
+  const crownConfigs = [
+    { dx: -240, dy: -75, c1x: -25, c1y: -42, c2x: -115, c2y: -65, w: 4, col: "#34d399" },
+    { dx: 240, dy: -75, c1x: 25, c1y: -42, c2x: 115, c2y: -65, w: 4, col: "#34d399" },
+    { dx: -145, dy: -94, c1x: -16, c1y: -46, c2x: -70, c2y: -80, w: 3.2, col: "#fef08a" },
+    { dx: 145, dy: -94, c1x: 16, c1y: -46, c2x: 70, c2y: -80, w: 3.2, col: "#fef08a" },
+    { dx: 0, dy: -108, c1x: -6, c1y: -50, c2x: 6, c2y: -86, w: 2.8, col: "#38bdf8" }
+  ];
+  crownConfigs.forEach((cc) => {
+    const end = { x: cx + cc.dx, y: trunkTopY + cc.dy };
+    const poly = buildTaperedBough(
+      { x: cx, y: trunkTopY + 10 },
+      { x: cx + cc.c1x, y: trunkTopY + cc.c1y },
+      { x: cx + cc.c2x, y: trunkTopY + cc.c2y },
+      end,
+      cc.w,
+      0.5,
+      10
+    );
+    zoomLayer
+      .append("path")
+      .attr("d", poly)
+      .attr("fill", cc.col)
+      .attr("opacity", 0.72)
+      .attr("filter", "url(#d3-glow)");
+    zoomLayer
+      .append("circle")
+      .attr("cx", end.x)
+      .attr("cy", end.y)
+      .attr("r", 2.5)
+      .attr("fill", cc.col);
+  });
+
+  // Tapered Sacred Timeline Trunk
+  const trunkPoly = buildTaperedBough(
+    { x: cx, y: trunkBottomY },
+    { x: cx - 4, y: trunkBottomY - (trunkBottomY - trunkTopY) * 0.35 },
+    { x: cx + 4, y: trunkBottomY - (trunkBottomY - trunkTopY) * 0.7 },
+    { x: cx, y: trunkTopY },
+    18,
+    5.5,
+    20
+  );
   zoomLayer
-    .append("line")
-    .attr("x1", cx)
-    .attr("y1", trunkBottomY)
-    .attr("x2", cx)
-    .attr("y2", trunkTopY)
-    .attr("stroke", "url(#d3-sacred-trunk)")
-    .attr("stroke-width", 11)
+    .append("path")
+    .attr("d", trunkPoly)
+    .attr("fill", "url(#d3-sacred-trunk)")
     .attr("opacity", 0.25)
     .attr("filter", "url(#d3-glow)");
-
   zoomLayer
-    .append("line")
-    .attr("x1", cx)
-    .attr("y1", trunkBottomY)
-    .attr("x2", cx)
-    .attr("y2", trunkTopY)
-    .attr("stroke", "url(#d3-sacred-trunk)")
-    .attr("stroke-width", 4)
-    .attr("stroke-linecap", "round");
+    .append("path")
+    .attr("d", trunkPoly)
+    .attr("fill", "url(#d3-sacred-trunk)")
+    .attr("opacity", 0.92);
 
   const tooltip = d3.select("#tooltip");
   let lastYear = null;
 
   visible.forEach((repo, idx) => {
-    const yBase = trunkBottomY - 40 - idx * rowStep;
+    const yBase = trunkBottomY - 46 - idx * rowStep;
     const side = idx % 2 === 0 ? -1 : 1;
     const year = new Date(repo.createdAtMs).getFullYear();
 
@@ -289,36 +364,39 @@ function renderTree() {
       lastYear = year;
       const yg = zoomLayer
         .append("g")
-        .attr("transform", `translate(${cx}, ${yBase + 24})`);
+        .attr("transform", `translate(${cx}, ${yBase + 26})`);
       yg.append("rect")
-        .attr("x", -22)
-        .attr("y", -9)
-        .attr("width", 44)
-        .attr("height", 18)
-        .attr("rx", 9)
-        .attr("fill", "#091124")
+        .attr("x", -24)
+        .attr("y", -9.5)
+        .attr("width", 48)
+        .attr("height", 19)
+        .attr("rx", 9.5)
+        .attr("fill", "#060d1f")
         .attr("stroke", "#f59e0b")
-        .attr("stroke-opacity", 0.6);
+        .attr("stroke-opacity", 0.7);
       yg.append("text")
         .attr("y", 4)
         .attr("text-anchor", "middle")
-        .attr("fill", "#fde68a")
-        .attr("font-size", 10)
-        .attr("font-weight", 700)
+        .attr("fill", "#fef08a")
+        .attr("font-size", 10.5)
+        .attr("font-weight", 800)
         .text(year);
     }
 
     const ageYears = Math.max(0.2, (NOW - repo.createdAtMs) / (365 * DAY_MS));
-    const commitFactor = Math.min(1, Math.log10(repo.commits + 1) / 3);
-    const length = 175 + Math.min(80, ageYears * 16) + commitFactor * 65;
-    const thickness = 2 + Math.min(3.5, Math.log2(repo.commits + 2) * 0.45);
+    const commitFactor = Math.min(1, Math.log10(repo.commits + 1) / 2.8);
+    const reachX = 190 + Math.min(70, ageYears * 18) + commitFactor * 60;
+    const riseY = 52 + ((idx * 17) % 20);
+    const startW = 5 + Math.min(4.5, Math.log2(repo.commits + 2) * 0.6);
 
-    const p0 = { x: cx, y: yBase };
-    const p1 = { x: cx + side * length * 0.34, y: yBase - 6 };
-    const p2 = { x: cx + side * length * 0.62, y: yBase - 34 };
-    const p3 = { x: cx + side * length, y: yBase - 24 };
+    const p0 = { x: cx + side * 3, y: yBase };
+    const p1 = { x: cx + side * reachX * 0.18, y: yBase - riseY * 0.55 };
+    const p2 = { x: cx + side * reachX * 0.58, y: yBase - riseY * 1.05 };
+    const p3 = { x: cx + side * reachX, y: yBase - riseY * 0.78 };
 
-    const d = `M ${p0.x} ${p0.y} C ${p1.x} ${p1.y}, ${p2.x} ${p2.y}, ${p3.x} ${p3.y}`;
+    const centerlineD = `M ${p0.x} ${p0.y} C ${p1.x} ${p1.y}, ${p2.x} ${p2.y}, ${p3.x} ${p3.y}`;
+    const taperedBough = buildTaperedBough(p0, p1, p2, p3, startW, 1.4, 14);
+
     const isFrozen = repo.status === "frozen";
     const isActive = repo.status === "active";
     const color = isFrozen ? "#7dd3fc" : repo.color;
@@ -350,30 +428,56 @@ function renderTree() {
     // Glow aura
     branchG
       .append("path")
-      .attr("d", d)
+      .attr("d", centerlineD)
       .attr("fill", "none")
       .attr("stroke", color)
-      .attr("stroke-width", thickness + 6)
-      .attr("opacity", isFrozen ? 0.08 : 0.18)
+      .attr("stroke-width", startW + 6)
+      .attr("opacity", isFrozen ? 0.08 : 0.2)
       .attr("filter", "url(#d3-glow)");
 
-    // Main branch
+    // Sub-twigs
+    [
+      { t: 0.42, dx: side * 44, dy: -32, w: 2.2 },
+      { t: 0.68, dx: side * 50, dy: 22, w: 1.8 }
+    ].forEach((tw) => {
+      const origin = cubicAt(p0, p1, p2, p3, tw.t);
+      const end = { x: origin.x + tw.dx, y: origin.y + tw.dy };
+      const twPoly = buildTaperedBough(
+        origin,
+        { x: origin.x + tw.dx * 0.45, y: origin.y + tw.dy * 0.15 },
+        { x: origin.x + tw.dx * 0.75, y: origin.y + tw.dy * 0.85 },
+        end,
+        tw.w,
+        0.4,
+        8
+      );
+      branchG
+        .append("path")
+        .attr("d", twPoly)
+        .attr("fill", color)
+        .attr("opacity", isFrozen ? 0.28 : 0.65);
+      branchG
+        .append("circle")
+        .attr("cx", end.x)
+        .attr("cy", end.y)
+        .attr("r", 2.8)
+        .attr("fill", color)
+        .attr("opacity", isFrozen ? 0.4 : 0.9);
+    });
+
+    // Tapered organic bough
     branchG
       .append("path")
-      .attr("d", d)
-      .attr("fill", "none")
-      .attr("stroke", color)
-      .attr("stroke-width", thickness)
-      .attr("stroke-linecap", "round")
-      .attr("stroke-dasharray", isFrozen ? "6 4" : null)
-      .attr("opacity", isFrozen ? 0.45 : isActive ? 0.96 : 0.7);
+      .attr("d", taperedBough)
+      .attr("fill", color)
+      .attr("opacity", isFrozen ? 0.38 : isActive ? 0.92 : 0.72);
 
     // Nexus diamond
     branchG
       .append("polygon")
       .attr(
         "points",
-        `${p0.x},${p0.y - 5} ${p0.x + 5},${p0.y} ${p0.x},${p0.y + 5} ${p0.x - 5},${p0.y}`
+        `${p0.x},${p0.y - 4.5} ${p0.x + 4.5},${p0.y} ${p0.x},${p0.y + 4.5} ${p0.x - 4.5},${p0.y}`
       )
       .attr("fill", "#fef08a")
       .attr("stroke", "#f59e0b");
@@ -383,7 +487,7 @@ function renderTree() {
       .append("circle")
       .attr("cx", p3.x)
       .attr("cy", p3.y)
-      .attr("r", isActive ? 7 : 5)
+      .attr("r", isActive ? 7.5 : 5.5)
       .attr("fill", color)
       .attr("filter", "url(#d3-glow)");
 
@@ -391,30 +495,67 @@ function renderTree() {
       .append("circle")
       .attr("cx", p3.x)
       .attr("cy", p3.y)
-      .attr("r", 2.5)
+      .attr("r", 2.6)
       .attr("fill", "#ffffff");
 
-    // Label
-    const anchor = side === 1 ? "start" : "end";
-    const lx = p3.x + side * 14;
-    branchG
-      .append("text")
-      .attr("x", lx)
-      .attr("y", p3.y - 2)
-      .attr("text-anchor", anchor)
-      .attr("fill", isFrozen ? "#94a3b8" : "#f8fafc")
-      .attr("font-size", 13)
-      .attr("font-weight", 700)
-      .text(repo.name);
+    // Dark-glass label card
+    const cardW = 248;
+    const cardH = 40;
+    const gap = 16;
+    const cardX = side === 1 ? p3.x + gap : p3.x - gap - cardW;
+    const cardY = p3.y - cardH / 2;
+    const leaderEndX = side === 1 ? cardX : cardX + cardW;
+    const labelName = repo.name.length > 26 ? `${repo.name.slice(0, 25)}…` : repo.name;
+    const statusText = isFrozen ? "FROZEN" : isActive ? "ACTIVE" : "QUIET";
+    const statusColor = isFrozen ? "#7dd3fc" : isActive ? "#34d399" : "#facc15";
 
     branchG
+      .append("line")
+      .attr("x1", p3.x)
+      .attr("y1", p3.y)
+      .attr("x2", leaderEndX)
+      .attr("y2", p3.y)
+      .attr("stroke", color)
+      .attr("stroke-opacity", 0.45)
+      .attr("stroke-dasharray", "2 2");
+
+    const card = branchG
+      .append("g")
+      .attr("transform", `translate(${cardX}, ${cardY})`);
+    card
+      .append("rect")
+      .attr("width", cardW)
+      .attr("height", cardH)
+      .attr("rx", 8)
+      .attr("fill", "#070e23")
+      .attr("fill-opacity", 0.88)
+      .attr("stroke", color)
+      .attr("stroke-opacity", isFrozen ? 0.25 : 0.48);
+    card.append("circle").attr("cx", 13).attr("cy", 14).attr("r", 3.6).attr("fill", color);
+    card
       .append("text")
-      .attr("x", lx)
-      .attr("y", p3.y + 13)
-      .attr("text-anchor", anchor)
+      .attr("x", 23)
+      .attr("y", 17.5)
+      .attr("fill", isFrozen ? "#94a3b8" : "#f8fafc")
+      .attr("font-size", 12)
+      .attr("font-weight", 700)
+      .text(labelName);
+    card
+      .append("text")
+      .attr("x", 13)
+      .attr("y", 32)
       .attr("fill", "#94a3b8")
-      .attr("font-size", 10.5)
-      .text(`${repo.primaryLang} · ${repo.commits} commits · ★${repo.stargazerCount}`);
+      .attr("font-size", 10)
+      .text(`${repo.primaryLang} · ${repo.commits} commits${repo.stargazerCount > 0 ? ` · ★${repo.stargazerCount}` : ""}`);
+    card
+      .append("text")
+      .attr("x", cardW - 10)
+      .attr("y", 32)
+      .attr("text-anchor", "end")
+      .attr("fill", statusColor)
+      .attr("font-size", 9.5)
+      .attr("font-weight", 800)
+      .text(statusText);
   });
 
   // Fit initial view cleanly

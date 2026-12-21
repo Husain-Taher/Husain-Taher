@@ -1,16 +1,44 @@
 # Husain-Taher — Multiverse of Code
 
+> *Every repository is a branching reality sprouting from the Sacred Timeline.*
+
 <!-- MULTIVERSE:START -->
 <div align="center">
-  <a href="https://Husain-Taher.github.io/Husain-Taher/">
-    <img src="assets/tree.svg" alt="My Multiverse Tree" width="100%" />
+  <a href="https://Husain-Taher.github.io/">
+    <img src="assets/tree.svg" alt="Multiverse of Code — Interactive Sacred Timeline" width="100%" />
   </a>
   <p>
-    <em>Every branch is a repository sprouting from the Sacred Timeline. Click the tree to open the <a href="https://Husain-Taher.github.io/Husain-Taher/">interactive Multiverse Explorer</a>.</em>
+    <strong>Click the tree above to launch the <a href="https://Husain-Taher.github.io/">Interactive Multiverse Explorer</a></strong> (zoom, pan, time-travel replay &amp; skill filters).
   </p>
 </div>
 
-### 🌌 Multiverse Tracker
+---
+
+## ✨ What Is This?
+
+Most GitHub profiles are just a static list of pinned cards. **Multiverse of Code** turns your entire repository history into a living **Yggdrasil / Sacred Timeline** — inspired by the branching multiverse aesthetic — that updates itself automatically every day.
+
+Instead of just showing *what* you built, it tells the story of **how your engineering journey grew over time**.
+
+### 🧭 How to Read the Tree
+
+| Visual Element | Meaning |
+| :--- | :--- |
+| **Golden-Emerald Trunk** | Your chronological **Sacred Timeline** from your earliest roots to today |
+| **Branching Boughs** | Individual **repositories ("universes")**, sprouting at their creation date |
+| **Bough Length & Thickness** | Project **age** and **commit activity** |
+| **Branch Color** | Primary **programming language** |
+| **Glowing Leaf Nodes** | **Skills & topics** attached to each project |
+| **Pulsing / Steady / Frozen** | **🟢 Active** (recently pushed) · **🟡 Quiet** · **❄️ Frozen** (archived) |
+
+### ⚙️ Two-Layer Architecture
+
+1. **Profile README Layer (`assets/tree.svg`)** — A 100% self-contained, CSS-animated SVG (zero external fonts or JS) rendered daily by GitHub Actions so it works natively inside GitHub's README sandbox.
+2. **Interactive Explorer (`docs/`)** — A full **D3.js** GitHub Pages web app featuring smooth zoom/pan, a **Temporal Loom** time slider that replays your growth from day one, skill/status filters, and a detailed universe inspector.
+
+---
+
+## 🌌 Multiverse Tracker
 
 | Universe (Project) | Skills | Commits | Stars | Last Update | Status |
 | :--- | :--- | ---: | ---: | :--- | :--- |
