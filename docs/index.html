@@ -3,23 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multiverse of Code — Sacred Timeline Explorer</title>
+  <title>Taher Husain — Multiverse of Code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top HUD -->
+    <!-- Top Cinematic HUD -->
     <header class="hud-header">
       <div class="brand">
         <div class="brand-emblem" aria-hidden="true"></div>
         <div>
           <h1 id="site-title">MULTIVERSE OF CODE</h1>
-          <p id="site-subtitle" class="subtitle">Sacred Timeline &amp; Branching Realities</p>
+          <p id="site-subtitle" class="subtitle">Taher Husain — Sacred Timeline &amp; Branching Engineering Realities</p>
         </div>
       </div>
 
-      <div class="hud-stats" id="hud-stats">
+      <div class="hud-stats">
         <div class="stat-pill"><span class="stat-label">Universes</span><strong id="stat-repos">0</strong></div>
         <div class="stat-pill"><span class="stat-label">Commits</span><strong id="stat-commits">0</strong></div>
         <div class="stat-pill"><span class="stat-label">Stars</span><strong id="stat-stars">0</strong></div>
@@ -27,41 +37,43 @@
       </div>
 
       <div class="view-switch">
-        <a id="linkedin-link" class="btn" href="https://www.linkedin.com/in/taher-husain-b4077028a/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">LinkedIn ↗</a>
-        <button class="btn btn-tab active" data-view="tree">Multiverse Tree</button>
-        <button class="btn btn-tab" data-view="table">Tracker Table</button>
+        <a id="github-link" class="btn btn-link" href="https://github.com/Husain-Taher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a id="linkedin-link" class="btn btn-link" href="https://www.linkedin.com/in/taher-husain-b4077028a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button class="btn btn-tab active" data-view="tree">3D Multiverse</button>
+        <button class="btn btn-tab" data-view="table">Tracker</button>
       </div>
     </header>
 
-    <!-- Filter & Temporal Loom Bar -->
+    <!-- Temporal Loom & Skill Filters -->
     <section class="controls-bar">
       <div class="temporal-loom">
-        <button id="play-btn" class="btn btn-gold" title="Replay timeline growth">▶ Replay</button>
+        <button id="play-btn" class="btn btn-gold" title="Replay timeline growth">Replay</button>
         <label for="time-slider" class="loom-label">
-          Temporal Loom: <strong id="time-display">—</strong>
+          Temporal Loom <strong id="time-display">—</strong>
         </label>
         <input id="time-slider" type="range" min="0" max="100" value="100" />
+        <button id="reset-zoom-btn" class="btn btn-ghost">Reset Camera</button>
       </div>
 
       <div class="filters-row">
-        <input id="search-input" type="search" placeholder="Search universe or topic..." />
+        <input id="search-input" type="search" placeholder="Filter by universe, language, or topic..." />
         <div class="status-filters" id="status-filters">
           <button class="chip active" data-status="all">All</button>
-          <button class="chip" data-status="active">🟢 Active</button>
-          <button class="chip" data-status="quiet">🟡 Quiet</button>
-          <button class="chip" data-status="frozen">❄️ Frozen</button>
+          <button class="chip" data-status="active">Active</button>
+          <button class="chip" data-status="quiet">Quiet</button>
+          <button class="chip" data-status="frozen">Frozen</button>
         </div>
-        <button id="reset-zoom-btn" class="btn btn-ghost">Reset View</button>
+        <div class="skill-chips" id="skill-chips"></div>
       </div>
-
-      <div class="skill-chips" id="skill-chips"></div>
     </section>
 
-    <!-- Main Stage -->
+    <!-- Main 3D Stage -->
     <main class="stage">
       <div id="tree-view" class="tree-view active">
-        <svg id="multiverse-svg"></svg>
+        <div id="webgl-container"></div>
+        <div id="labels-layer" class="labels-layer"></div>
         <div id="tooltip" class="tooltip hidden"></div>
+        <div class="ambient-hint">Drag to orbit · Scroll to zoom · Click any galaxy to inspect</div>
       </div>
 
       <div id="table-view" class="table-view">
@@ -83,7 +95,7 @@
         </div>
       </div>
 
-      <!-- Inspector Drawer -->
+      <!-- Universe Inspector Drawer -->
       <aside id="inspector" class="inspector hidden">
         <button id="close-inspector" class="close-btn" aria-label="Close inspector">×</button>
         <div id="inspector-content"></div>
@@ -91,6 +103,6 @@
     </main>
   </div>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

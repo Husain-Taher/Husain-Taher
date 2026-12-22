@@ -11,29 +11,32 @@
   "featuredRepos": [],
   "skills": [
     "TypeScript",
-    "JavaScript",
     "Python",
-    "Rust",
+    "Java",
+    "Jupyter Notebook",
+    "JavaScript",
     "Go",
+    "Rust",
     "React",
-    "Node.js",
     "Docker"
   ],
   "languageColors": {
     "TypeScript": "#38bdf8",
-    "JavaScript": "#facc15",
-    "Python": "#4ade80",
+    "JavaScript": "#fbbf24",
+    "Python": "#34d399",
+    "Java": "#fb7185",
+    "Jupyter Notebook": "#f97316",
     "Rust": "#fb923c",
     "Go": "#22d3ee",
-    "HTML": "#f87171",
+    "HTML": "#f43f5e",
     "CSS": "#c084fc",
     "Shell": "#a3e635",
-    "C++": "#f472b6",
+    "C++": "#e879f9",
     "C": "#94a3b8",
-    "Java": "#fb7185",
     "Ruby": "#e11d48",
     "Swift": "#f97316",
     "Kotlin": "#a78bfa",
-    "Dart": "#2dd4bf"
+    "Dart": "#2dd4bf",
+    "Code": "#a78bfa"
   }
 }

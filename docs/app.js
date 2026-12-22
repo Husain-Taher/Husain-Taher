@@ -1,5 +1,12 @@
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+
 const DAY_MS = 86_400_000;
 const NOW = Date.now();
+const GOLDEN_ANGLE = 2.399963229728653;
 
 const state = {
   repos: [],
@@ -16,7 +23,493 @@ const state = {
   sortDir: -1
 };
 
+// Three.js scene objects
+let scene, camera, renderer, composer, controls;
+let multiverseGroup, starfieldPoints;
+let galaxyEntries = [];
+let flowParticles = [];
+let spriteTexture;
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+
+function createGlowSprite() {
+  const size = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const grad = ctx.createRadialGradient(
+    size / 2,
+    size / 2,
+    0,
+    size / 2,
+    size / 2,
+    size / 2
+  );
+  grad.addColorStop(0, "rgba(255,255,255,1)");
+  grad.addColorStop(0.22, "rgba(255,255,255,0.78)");
+  grad.addColorStop(0.55, "rgba(255,255,255,0.18)");
+  grad.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+  return new THREE.CanvasTexture(canvas);
+}
+
+function initThree() {
+  const container = document.getElementById("webgl-container");
+  const width = container.clientWidth || window.innerWidth;
+  const height = container.clientHeight || window.innerHeight - 130;
+
+  scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x020308, 0.011);
+
+  camera = new THREE.PerspectiveCamera(52, width / height, 0.1, 400);
+  camera.position.set(0, 4, 38);
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  container.appendChild(renderer.domElement);
+
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.05;
+  controls.minDistance = 10;
+  controls.maxDistance = 85;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.28;
+
+  // Post-processing HDR Bloom
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloomPass = new UnrealBloomPass(
+    new THREE.Vector2(width, height),
+    0.95, // strength
+    0.55, // radius
+    0.18  // threshold
+  );
+  composer.addPass(bloomPass);
+
+  spriteTexture = createGlowSprite();
+
+  // Deep cosmic starfield
+  const starCount = 4200;
+  const starGeo = new THREE.BufferGeometry();
+  const starPos = new Float32Array(starCount * 3);
+  const starCol = new Float32Array(starCount * 3);
+  const starPalette = [
+    new THREE.Color("#f8fafc"),
+    new THREE.Color("#fef9c3"),
+    new THREE.Color("#a7f3d0"),
+    new THREE.Color("#bae6fd"),
+    new THREE.Color("#ddd6fe")
+  ];
+
+  for (let i = 0; i < starCount; i++) {
+    const i3 = i * 3;
+    const r = 35 + Math.random() * 140;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    starPos[i3] = r * Math.sin(phi) * Math.cos(theta);
+    starPos[i3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+    starPos[i3 + 2] = r * Math.cos(phi);
+
+    const c = starPalette[i % starPalette.length];
+    starCol[i3] = c.r;
+    starCol[i3 + 1] = c.g;
+    starCol[i3 + 2] = c.b;
+  }
+
+  starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+  starGeo.setAttribute("color", new THREE.BufferAttribute(starCol, 3));
+  const starMat = new THREE.PointsMaterial({
+    size: 0.48,
+    map: spriteTexture,
+    transparent: true,
+    opacity: 0.85,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexColors: true
+  });
+  starfieldPoints = new THREE.Points(starGeo, starMat);
+  scene.add(starfieldPoints);
+
+  multiverseGroup = new THREE.Group();
+  scene.add(multiverseGroup);
+
+  window.addEventListener("resize", onResize);
+  renderer.domElement.addEventListener("pointermove", onPointerMove);
+  renderer.domElement.addEventListener("click", onCanvasClick);
+
+  animate();
+}
+
+function onResize() {
+  const container = document.getElementById("webgl-container");
+  if (!container) return;
+  const w = container.clientWidth;
+  const h = container.clientHeight;
+  if (w === 0 || h === 0) return;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+  composer.setSize(w, h);
+}
+
+function onPointerMove(e) {
+  const rect = renderer.domElement.getBoundingClientRect();
+  pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+  raycaster.setFromCamera(pointer, camera);
+  const hitTargets = galaxyEntries.map((g) => g.hitMesh);
+  const hits = raycaster.intersectObjects(hitTargets, false);
+
+  const tooltip = document.getElementById("tooltip");
+  if (hits.length > 0) {
+    const repo = hits[0].object.userData.repo;
+    renderer.domElement.style.cursor = "pointer";
+    tooltip.classList.remove("hidden");
+    tooltip.innerHTML = `<strong>${repo.name}</strong><br/><span style="color:#94a3b8">${
+      repo.primaryLang
+    } · ${repo.commits} commits · ${repo.stargazerCount} stars</span><br/><small>${
+      repo.description || "Click to inspect this universe"
+    }</small>`;
+    tooltip.style.left = `${e.clientX - rect.left + 16}px`;
+    tooltip.style.top = `${e.clientY - rect.top - 12}px`;
+  } else {
+    renderer.domElement.style.cursor = "grab";
+    tooltip.classList.add("hidden");
+  }
+}
+
+function onCanvasClick() {
+  raycaster.setFromCamera(pointer, camera);
+  const hitTargets = galaxyEntries.map((g) => g.hitMesh);
+  const hits = raycaster.intersectObjects(hitTargets, false);
+  if (hits.length > 0) {
+    openInspector(hits[0].object.userData.repo);
+  }
+}
+
+function trunkPointAt(t) {
+  const y = -12 + t * 24;
+  const x = Math.sin(t * Math.PI * 1.6) * 0.9;
+  const z = Math.cos(t * Math.PI * 1.2) * 0.6;
+  return new THREE.Vector3(x, y, z);
+}
+
+function buildMultiverse3D() {
+  // Clear previous
+  while (multiverseGroup.children.length > 0) {
+    const obj = multiverseGroup.children[0];
+    multiverseGroup.remove(obj);
+  }
+  galaxyEntries = [];
+  flowParticles = [];
+  document.getElementById("labels-layer").innerHTML = "";
+
+  const visible = getFilteredRepos();
+  updateStats();
+
+  // 1. Braided 3D Sacred Timeline Trunk (10 glowing plasma strands)
+  const trunkStrands = [
+    { amp: 0.55, phase: 0.0, color: "#10b981", op: 0.55 },
+    { amp: 0.55, phase: 1.1, color: "#38bdf8", op: 0.45 },
+    { amp: 0.38, phase: 2.2, color: "#f59e0b", op: 0.78 },
+    { amp: 0.38, phase: 3.3, color: "#34d399", op: 0.75 },
+    { amp: 0.22, phase: 4.4, color: "#fde047", op: 0.92 },
+    { amp: 0.14, phase: 5.2, color: "#ffffff", op: 0.95 }
+  ];
+
+  trunkStrands.forEach((ts) => {
+    const pts = [];
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40;
+      const base = trunkPointAt(t);
+      const taper = 1 - t * 0.65;
+      const ang = t * Math.PI * 5 + ts.phase;
+      pts.push(
+        new THREE.Vector3(
+          base.x + Math.cos(ang) * ts.amp * taper,
+          base.y,
+          base.z + Math.sin(ang) * ts.amp * taper
+        )
+      );
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(90));
+    const mat = new THREE.LineBasicMaterial({
+      color: ts.color,
+      transparent: true,
+      opacity: ts.op,
+      blending: THREE.AdditiveBlending
+    });
+    multiverseGroup.add(new THREE.Line(geo, mat));
+
+    // Flowing plasma particle along trunk
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 0, 0]), 3));
+    const pMat = new THREE.PointsMaterial({
+      size: 0.55,
+      map: spriteTexture,
+      color: ts.color,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const pt = new THREE.Points(pGeo, pMat);
+    multiverseGroup.add(pt);
+    flowParticles.push({ mesh: pt, curve, t: Math.random(), speed: 0.08 + Math.random() * 0.06 });
+  });
+
+  // 2. 3D Spreading Cosmic Roots & Canopy Filaments
+  const rootOrigin = trunkPointAt(0);
+  for (let i = 0; i < 12; i++) {
+    const ang = (i / 12) * Math.PI * 2;
+    const len = 5 + (i % 3) * 2.2;
+    const curve = new THREE.CatmullRomCurve3([
+      rootOrigin,
+      new THREE.Vector3(Math.cos(ang) * len * 0.35, -13.5, Math.sin(ang) * len * 0.35),
+      new THREE.Vector3(Math.cos(ang) * len, -16.2, Math.sin(ang) * len)
+    ]);
+    const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(24));
+    const mat = new THREE.LineBasicMaterial({
+      color: i % 2 === 0 ? "#f59e0b" : "#34d399",
+      transparent: true,
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending
+    });
+    multiverseGroup.add(new THREE.Line(geo, mat));
+  }
+
+  const crownOrigin = trunkPointAt(1);
+  for (let i = 0; i < 14; i++) {
+    const ang = (i / 14) * Math.PI * 2;
+    const len = 4.5 + (i % 3) * 2;
+    const curve = new THREE.CatmullRomCurve3([
+      crownOrigin,
+      new THREE.Vector3(Math.cos(ang) * len * 0.4, 14.2, Math.sin(ang) * len * 0.4),
+      new THREE.Vector3(Math.cos(ang) * len, 16.8, Math.sin(ang) * len)
+    ]);
+    const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(24));
+    const mat = new THREE.LineBasicMaterial({
+      color: i % 3 === 0 ? "#38bdf8" : i % 2 === 0 ? "#34d399" : "#fef08a",
+      transparent: true,
+      opacity: 0.6,
+      blending: THREE.AdditiveBlending
+    });
+    multiverseGroup.add(new THREE.Line(geo, mat));
+  }
+
+  // 3. Repository Branches + Expanding Skill-Colored Spiral Galaxies
+  const labelsLayer = document.getElementById("labels-layer");
+
+  visible.forEach((repo, idx) => {
+    const tTrunk = visible.length === 1 ? 0.5 : 0.1 + (idx / (visible.length - 1)) * 0.8;
+    const origin = trunkPointAt(tTrunk);
+    const angle = idx * GOLDEN_ANGLE;
+
+    const ageYears = Math.max(0.2, (NOW - repo.createdAtMs) / (365 * DAY_MS));
+    const commitFactor = Math.min(1, Math.log10(repo.commits + 1) / 2.8);
+    const reach = 6.5 + Math.min(3.5, ageYears * 0.9) + commitFactor * 4.5;
+    const rise = 1.8 + (idx % 3) * 0.8;
+
+    const dirX = Math.cos(angle);
+    const dirZ = Math.sin(angle);
+
+    const p1 = new THREE.Vector3(
+      origin.x + dirX * reach * 0.28,
+      origin.y + rise * 0.55,
+      origin.z + dirZ * reach * 0.28
+    );
+    const p2 = new THREE.Vector3(
+      origin.x + dirX * reach * 0.65,
+      origin.y + rise * 1.15,
+      origin.z + dirZ * reach * 0.65
+    );
+    const tip = new THREE.Vector3(
+      origin.x + dirX * reach,
+      origin.y + rise * 0.85,
+      origin.z + dirZ * reach
+    );
+
+    const isFrozen = repo.status === "frozen";
+    const isActive = repo.status === "active";
+    const primaryCol = new THREE.Color(isFrozen ? "#7dd3fc" : repo.color);
+    const secondaryCol = new THREE.Color(
+      isFrozen ? "#94a3b8" : repo.skills[1]?.color || "#fde047"
+    );
+
+    // 3 braided plasma filaments per repository branch
+    for (let s = 0; s < 3; s++) {
+      const off = (s - 1) * 0.22;
+      const bCurve = new THREE.CatmullRomCurve3([
+        origin,
+        new THREE.Vector3(p1.x, p1.y + off, p1.z),
+        new THREE.Vector3(p2.x, p2.y - off, p2.z),
+        tip
+      ]);
+      const geo = new THREE.BufferGeometry().setFromPoints(bCurve.getPoints(36));
+      const mat = new THREE.LineBasicMaterial({
+        color: s === 0 ? "#ffffff" : s === 1 ? primaryCol : secondaryCol,
+        transparent: true,
+        opacity: isFrozen ? 0.28 : s === 0 ? 0.85 : 0.62,
+        blending: THREE.AdditiveBlending
+      });
+      multiverseGroup.add(new THREE.Line(geo, mat));
+
+      if (isActive && s === 1) {
+        const sparkGeo = new THREE.BufferGeometry();
+        sparkGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 0, 0]), 3));
+        const sparkMat = new THREE.PointsMaterial({
+          size: 0.45,
+          map: spriteTexture,
+          color: "#fef08a",
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const spark = new THREE.Points(sparkGeo, sparkMat);
+        multiverseGroup.add(spark);
+        flowParticles.push({ mesh: spark, curve: bCurve, t: Math.random(), speed: 0.16 + Math.random() * 0.1 });
+      }
+    }
+
+    // 3D Procedural Spiral Galaxy at `tip` colored by the repo's skills
+    const galaxyGroup = new THREE.Group();
+    galaxyGroup.position.copy(tip);
+    galaxyGroup.rotation.x = (Math.random() - 0.5) * 0.8;
+    galaxyGroup.rotation.z = (Math.random() - 0.5) * 0.8;
+
+    const gCount = isFrozen ? 180 : 380;
+    const gRadius = 1.6 + Math.min(1.6, Math.log2(repo.commits + 2) * 0.22);
+    const gGeo = new THREE.BufferGeometry();
+    const gPos = new Float32Array(gCount * 3);
+    const gCol = new Float32Array(gCount * 3);
+    const arms = Math.max(2, Math.min(4, repo.skills.length || 2));
+
+    for (let i = 0; i < gCount; i++) {
+      const i3 = i * 3;
+      const r = Math.pow(Math.random(), 0.8) * gRadius;
+      const spin = r * 2.1;
+      const armAng = ((i % arms) / arms) * Math.PI * 2;
+      const scatter = (1 - r / gRadius * 0.4) * 0.28;
+
+      gPos[i3] = Math.cos(armAng + spin) * r + (Math.random() - 0.5) * scatter;
+      gPos[i3 + 1] = (Math.random() - 0.5) * 0.22;
+      gPos[i3 + 2] = Math.sin(armAng + spin) * r + (Math.random() - 0.5) * scatter;
+
+      const skillCol = repo.skills[i % Math.max(1, repo.skills.length)]?.color;
+      const targetCol = isFrozen
+        ? primaryCol
+        : skillCol
+        ? new THREE.Color(skillCol)
+        : secondaryCol;
+
+      const mixed = new THREE.Color("#ffffff").lerp(targetCol, Math.min(1, r / (gRadius * 0.65)));
+      gCol[i3] = mixed.r;
+      gCol[i3 + 1] = mixed.g;
+      gCol[i3 + 2] = mixed.b;
+    }
+
+    gGeo.setAttribute("position", new THREE.BufferAttribute(gPos, 3));
+    gGeo.setAttribute("color", new THREE.BufferAttribute(gCol, 3));
+    const gMat = new THREE.PointsMaterial({
+      size: 0.24,
+      map: spriteTexture,
+      transparent: true,
+      opacity: isFrozen ? 0.45 : 0.95,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexColors: true
+    });
+    const gPoints = new THREE.Points(gGeo, gMat);
+    galaxyGroup.add(gPoints);
+
+    // Invisible hit sphere for raycasting
+    const hitGeo = new THREE.SphereGeometry(gRadius * 0.95, 12, 12);
+    const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+    const hitMesh = new THREE.Mesh(hitGeo, hitMat);
+    hitMesh.userData.repo = repo;
+    galaxyGroup.add(hitMesh);
+
+    multiverseGroup.add(galaxyGroup);
+
+    // Projected HTML label
+    const labelEl = document.createElement("div");
+    labelEl.className = "galaxy-label";
+    labelEl.innerHTML = `<span class="g-name">${repo.name}</span><span class="g-meta">${repo.primaryLang} · ${repo.commits} commits</span>`;
+    labelEl.onclick = () => openInspector(repo);
+    labelsLayer.appendChild(labelEl);
+
+    galaxyEntries.push({
+      repo,
+      galaxyGroup,
+      hitMesh,
+      labelEl,
+      spinSpeed: isFrozen ? 0.05 : isActive ? 0.35 : 0.15
+    });
+  });
+}
+
+function updateLabels() {
+  const container = document.getElementById("webgl-container");
+  if (!container) return;
+  const w = container.clientWidth;
+  const h = container.clientHeight;
+  const tempV = new THREE.Vector3();
+
+  galaxyEntries.forEach(({ galaxyGroup, labelEl }) => {
+    galaxyGroup.getWorldPosition(tempV);
+    tempV.y += 1.3;
+    tempV.project(camera);
+
+    if (tempV.z > 1) {
+      labelEl.style.opacity = "0";
+      return;
+    }
+
+    const x = (tempV.x * 0.5 + 0.5) * w;
+    const y = (-tempV.y * 0.5 + 0.5) * h;
+    labelEl.style.left = `${x}px`;
+    labelEl.style.top = `${y}px`;
+    labelEl.style.opacity = "0.92";
+  });
+}
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = clock.getDelta();
+
+  if (starfieldPoints) {
+    starfieldPoints.rotation.y += dt * 0.008;
+  }
+
+  galaxyEntries.forEach((g) => {
+    g.galaxyGroup.rotation.y += dt * g.spinSpeed;
+  });
+
+  flowParticles.forEach((fp) => {
+    fp.t = (fp.t + dt * fp.speed) % 1;
+    const pos = fp.curve.getPointAt(fp.t);
+    const attr = fp.mesh.geometry.attributes.position;
+    attr.setXYZ(0, pos.x, pos.y, pos.z);
+    attr.needsUpdate = true;
+  });
+
+  controls.update();
+  updateLabels();
+  composer.render();
+}
+
+// Data & UI Logic
 async function init() {
+  initThree();
+
   const [reposRes, cfgRes] = await Promise.all([
     fetch("data/repos.json"),
     fetch("data/config.json").catch(() => null)
@@ -32,8 +525,10 @@ async function init() {
     document.getElementById("site-subtitle").textContent = state.config.subtitle;
   }
   if (state.config.linkedinUrl) {
-    const li = document.getElementById("linkedin-link");
-    if (li) li.href = state.config.linkedinUrl;
+    document.getElementById("linkedin-link").href = state.config.linkedinUrl;
+  }
+  if (state.config.username) {
+    document.getElementById("github-link").href = `https://github.com/${state.config.username}`;
   }
 
   const activeDays = state.config.activeDaysThreshold ?? 90;
@@ -53,7 +548,7 @@ async function init() {
         state.config.languageColors?.[primaryLang] ||
         r.primaryLanguage?.color ||
         languages[0]?.color ||
-        "#34d399";
+        "#a78bfa";
       const createdAtMs = new Date(r.createdAt).getTime();
       const pushedAtMs = new Date(r.pushedAt).getTime();
       const daysSincePush = (NOW - pushedAtMs) / DAY_MS;
@@ -73,7 +568,7 @@ async function init() {
       for (const t of topics) {
         if (!seen.has(t.toLowerCase())) {
           seen.add(t.toLowerCase());
-          skills.push({ name: t, color: "#facc15" });
+          skills.push({ name: t, color: "#fde047" });
         }
       }
 
@@ -100,8 +595,7 @@ async function init() {
 
   buildSkillChips();
   wireControls();
-  updateStats();
-  renderTree();
+  buildMultiverse3D();
   renderTable();
 }
 
@@ -114,7 +608,7 @@ function buildSkillChips() {
   }
   const topSkills = [...counts.entries()]
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 14)
+    .slice(0, 12)
     .map(([name]) => name);
 
   const container = document.getElementById("skill-chips");
@@ -127,7 +621,7 @@ function buildSkillChips() {
     btn.onclick = () => {
       state.selectedSkill = value;
       buildSkillChips();
-      renderTree();
+      buildMultiverse3D();
       renderTable();
     };
     return btn;
@@ -176,401 +670,13 @@ function updateStats() {
   ).length;
 }
 
-// D3 Tree setup
-const svg = d3.select("#multiverse-svg");
-const zoomLayer = svg.append("g").attr("class", "zoom-layer");
-const zoomBehavior = d3
-  .zoom()
-  .scaleExtent([0.35, 3.2])
-  .on("zoom", (event) => {
-    zoomLayer.attr("transform", event.transform);
-  });
-svg.call(zoomBehavior);
-
-function cubicAt(p0, p1, p2, p3, t) {
-  const u = 1 - t;
-  const tt = t * t;
-  const uu = u * u;
-  const uuu = uu * u;
-  const ttt = tt * t;
-  return {
-    x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
-    y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y
-  };
-}
-
-function buildTaperedBough(p0, p1, p2, p3, startWidth, endWidth, steps = 14) {
-  const leftPts = [];
-  const rightPts = [];
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const pt = cubicAt(p0, p1, p2, p3, t);
-    const ptNext = cubicAt(p0, p1, p2, p3, Math.min(1, t + 0.01));
-    const ptPrev = cubicAt(p0, p1, p2, p3, Math.max(0, t - 0.01));
-    const dx = ptNext.x - ptPrev.x;
-    const dy = ptNext.y - ptPrev.y;
-    const len = Math.hypot(dx, dy) || 1;
-    const nx = -dy / len;
-    const ny = dx / len;
-    const halfW = (startWidth * (1 - t) + endWidth * t) / 2;
-    leftPts.push(`${(pt.x + nx * halfW).toFixed(1)},${(pt.y + ny * halfW).toFixed(1)}`);
-    rightPts.unshift(`${(pt.x - nx * halfW).toFixed(1)},${(pt.y - ny * halfW).toFixed(1)}`);
-  }
-  return `M ${leftPts.join(" L ")} L ${rightPts.join(" L ")} Z`;
-}
-
-function appendRecursiveTwigs(parent, origin, angleRad, length, width, depth, color, isFrozen, seed = 1) {
-  if (depth <= 0 || length < 12) return;
-  const jitter = ((Math.sin(seed * 12.9898) * 43758.5453) % 1);
-  const end = {
-    x: origin.x + Math.cos(angleRad) * length,
-    y: origin.y + Math.sin(angleRad) * length
-  };
-  const midAngle = angleRad + (jitter - 0.5) * 0.22;
-  const cp1 = {
-    x: origin.x + Math.cos(midAngle) * (length * 0.38),
-    y: origin.y + Math.sin(midAngle) * (length * 0.38)
-  };
-  const cp2 = {
-    x: origin.x + Math.cos(angleRad) * (length * 0.72),
-    y: origin.y + Math.sin(angleRad) * (length * 0.72)
-  };
-
-  parent
-    .append("path")
-    .attr("d", buildTaperedBough(origin, cp1, cp2, end, width, width * 0.35, 8))
-    .attr("fill", color)
-    .attr("opacity", isFrozen ? 0.32 : 0.55 + depth * 0.14);
-
-  if (depth === 1) {
-    parent
-      .append("circle")
-      .attr("cx", end.x)
-      .attr("cy", end.y)
-      .attr("r", 4.5)
-      .attr("fill", color)
-      .attr("opacity", isFrozen ? 0.12 : 0.28)
-      .attr("filter", "url(#d3-glow)");
-    parent
-      .append("circle")
-      .attr("cx", end.x)
-      .attr("cy", end.y)
-      .attr("r", 1.7)
-      .attr("fill", "#ffffff")
-      .attr("opacity", isFrozen ? 0.45 : 0.85);
-  }
-
-  const spread = 0.44;
-  appendRecursiveTwigs(parent, end, angleRad - spread, length * 0.66, width * 0.58, depth - 1, color, isFrozen, seed + 1.3);
-  appendRecursiveTwigs(parent, end, angleRad + spread * 0.85, length * 0.62, width * 0.54, depth - 1, color, isFrozen, seed + 2.7);
-}
-
-function renderTree() {
-  updateStats();
-  const visible = getFilteredRepos();
-  zoomLayer.selectAll("*").remove();
-
-  const width = 1280;
-  const rowStep = 66;
-  const height = Math.max(840, 300 + visible.length * rowStep);
-  const cx = width / 2;
-  const trunkTopY = 125;
-  const trunkBottomY = height - 125;
-  const trunkH = trunkBottomY - trunkTopY;
-  const trunkXAt = (y) => cx + Math.sin(((trunkBottomY - y) / trunkH) * Math.PI * 1.6) * 14;
-
-  // Defs for glow
-  const defs = zoomLayer.append("defs");
-  const grad = defs
-    .append("linearGradient")
-    .attr("id", "d3-sacred-trunk")
-    .attr("x1", "0%")
-    .attr("y1", "100%")
-    .attr("x2", "0%")
-    .attr("y2", "0%");
-  grad.append("stop").attr("offset", "0%").attr("stop-color", "#d97706");
-  grad.append("stop").attr("offset", "40%").attr("stop-color", "#f59e0b");
-  grad.append("stop").attr("offset", "72%").attr("stop-color", "#fef08a");
-  grad.append("stop").attr("offset", "100%").attr("stop-color", "#34d399");
-
-  const filter = defs
-    .append("filter")
-    .attr("id", "d3-glow")
-    .attr("x", "-40%")
-    .attr("y", "-40%")
-    .attr("width", "180%")
-    .attr("height", "180%");
-  filter
-    .append("feGaussianBlur")
-    .attr("stdDeviation", "4")
-    .attr("result", "blur");
-  const merge = filter.append("feMerge");
-  merge.append("feMergeNode").attr("in", "blur");
-  merge.append("feMergeNode").attr("in", "SourceGraphic");
-
-  // Cosmic starfield
-  const starGroup = zoomLayer.append("g");
-  for (let i = 0; i < 120; i++) {
-    const sx = (i * 211) % width;
-    const sy = (i * 337) % height;
-    starGroup
-      .append("circle")
-      .attr("cx", sx)
-      .attr("cy", sy)
-      .attr("r", (i % 3) * 0.55 + 0.55)
-      .attr("fill", i % 4 === 0 ? "#fef08a" : "#e2e8f0")
-      .attr("opacity", 0.22 + (i % 5) * 0.12);
-  }
-
-  // Recursive botanical roots & crown canopy
-  const rootGroup = zoomLayer.append("g").attr("filter", "url(#d3-glow)");
-  const rootBase = { x: trunkXAt(trunkBottomY), y: trunkBottomY - 6 };
-  [Math.PI * 0.88, Math.PI * 0.74, Math.PI * 0.60, Math.PI * 0.40, Math.PI * 0.26, Math.PI * 0.12].forEach((ang, idx) => {
-    appendRecursiveTwigs(rootGroup, rootBase, ang, 95 + (idx % 2 === 0 ? 40 : 18), 6, 3, "#f59e0b", false, idx + 1);
-  });
-
-  const crownGroup = zoomLayer.append("g").attr("filter", "url(#d3-glow)");
-  const crownBase = { x: trunkXAt(trunkTopY), y: trunkTopY + 8 };
-  [
-    { ang: -Math.PI * 0.84, len: 100, col: "#34d399" },
-    { ang: -Math.PI * 0.67, len: 112, col: "#fef08a" },
-    { ang: -Math.PI * 0.50, len: 108, col: "#fef08a" },
-    { ang: -Math.PI * 0.33, len: 112, col: "#38bdf8" },
-    { ang: -Math.PI * 0.16, len: 100, col: "#34d399" }
-  ].forEach((cs, idx) => {
-    appendRecursiveTwigs(crownGroup, crownBase, cs.ang, cs.len, 4.4, 3, cs.col, false, idx + 10);
-  });
-
-  // Tapered organic Sacred Timeline Trunk
-  const leftTrunk = [];
-  const rightTrunk = [];
-  for (let i = 0; i <= 28; i++) {
-    const t = i / 28;
-    const y = trunkBottomY - t * trunkH;
-    const x = trunkXAt(y);
-    const halfW = (26 * (1 - t * 0.72)) / 2;
-    leftTrunk.push(`${(x - halfW).toFixed(1)},${y.toFixed(1)}`);
-    rightTrunk.unshift(`${(x + halfW).toFixed(1)},${y.toFixed(1)}`);
-  }
-  const trunkPoly = `M ${leftTrunk.join(" L ")} L ${rightTrunk.join(" L ")} Z`;
-  zoomLayer
-    .append("path")
-    .attr("d", trunkPoly)
-    .attr("fill", "url(#d3-sacred-trunk)")
-    .attr("opacity", 0.25)
-    .attr("filter", "url(#d3-glow)");
-  zoomLayer
-    .append("path")
-    .attr("d", trunkPoly)
-    .attr("fill", "url(#d3-sacred-trunk)")
-    .attr("opacity", 0.92);
-
-  const tooltip = d3.select("#tooltip");
-  let lastYear = null;
-
-  visible.forEach((repo, idx) => {
-    const yBase = trunkBottomY - 48 - idx * rowStep;
-    const xBase = trunkXAt(yBase);
-    const side = idx % 2 === 0 ? -1 : 1;
-    const year = new Date(repo.createdAtMs).getFullYear();
-
-    if (year !== lastYear) {
-      lastYear = year;
-      const yg = zoomLayer
-        .append("g")
-        .attr("transform", `translate(${xBase}, ${yBase + 26})`);
-      yg.append("rect")
-        .attr("x", -24)
-        .attr("y", -9.5)
-        .attr("width", 48)
-        .attr("height", 19)
-        .attr("rx", 9.5)
-        .attr("fill", "#050b1c")
-        .attr("stroke", "#f59e0b")
-        .attr("stroke-opacity", 0.75);
-      yg.append("text")
-        .attr("y", 4)
-        .attr("text-anchor", "middle")
-        .attr("fill", "#fef08a")
-        .attr("font-size", 10.5)
-        .attr("font-weight", 800)
-        .text(year);
-    }
-
-    const ageYears = Math.max(0.2, (NOW - repo.createdAtMs) / (365 * DAY_MS));
-    const commitFactor = Math.min(1, Math.log10(repo.commits + 1) / 2.8);
-    const reachX = 185 + Math.min(68, ageYears * 18) + commitFactor * 58;
-    const riseY = 52 + ((idx * 17) % 20);
-    const startW = 6 + Math.min(5, Math.log2(repo.commits + 2) * 0.65);
-
-    const p0 = { x: xBase + side * 4, y: yBase };
-    const p1 = { x: xBase + side * reachX * 0.2, y: yBase - riseY * 0.58 };
-    const p2 = { x: xBase + side * reachX * 0.58, y: yBase - riseY * 1.06 };
-    const p3 = { x: xBase + side * reachX, y: yBase - riseY * 0.78 };
-
-    const centerlineD = `M ${p0.x} ${p0.y} C ${p1.x} ${p1.y}, ${p2.x} ${p2.y}, ${p3.x} ${p3.y}`;
-    const taperedBough = buildTaperedBough(p0, p1, p2, p3, startW, 1.4, 14);
-
-    const isFrozen = repo.status === "frozen";
-    const isActive = repo.status === "active";
-    const color = isFrozen ? "#7dd3fc" : repo.color;
-
-    const branchG = zoomLayer
-      .append("g")
-      .style("cursor", "pointer")
-      .on("mouseenter", (event) => {
-        tooltip
-          .classed("hidden", false)
-          .html(
-            `<strong>${repo.name}</strong><br/><span style="color:#94a3b8">${
-              repo.primaryLang
-            } · ${repo.commits} commits · ★${repo.stargazerCount}</span><br/><small>${
-              repo.description || "Click to inspect universe"
-            }</small>`
-          )
-          .style("left", `${event.offsetX + 14}px`)
-          .style("top", `${event.offsetY - 12}px`);
-      })
-      .on("mousemove", (event) => {
-        tooltip
-          .style("left", `${event.offsetX + 14}px`)
-          .style("top", `${event.offsetY - 12}px`);
-      })
-      .on("mouseleave", () => tooltip.classed("hidden", true))
-      .on("click", () => openInspector(repo));
-
-    // Glow aura
-    branchG
-      .append("path")
-      .attr("d", centerlineD)
-      .attr("fill", "none")
-      .attr("stroke", color)
-      .attr("stroke-width", startW + 6)
-      .attr("opacity", isFrozen ? 0.08 : 0.2)
-      .attr("filter", "url(#d3-glow)");
-
-    // Recursive botanical sub-branches with glowing leaf clusters
-    [
-      { t: 0.42, angOffset: -0.58, len: 52, w: startW * 0.42 },
-      { t: 0.68, angOffset: 0.48, len: 46, w: startW * 0.34 }
-    ].forEach((fp, fIdx) => {
-      const origin = cubicAt(p0, p1, p2, p3, fp.t);
-      const baseAngle = side === 1 ? -0.35 : Math.PI + 0.35;
-      const angle = baseAngle + side * fp.angOffset;
-      appendRecursiveTwigs(branchG, origin, angle, fp.len, fp.w, 2, color, isFrozen, idx * 3 + fIdx + 1);
-    });
-
-    // Tapered organic bough
-    branchG
-      .append("path")
-      .attr("d", taperedBough)
-      .attr("fill", color)
-      .attr("opacity", isFrozen ? 0.38 : isActive ? 0.92 : 0.72);
-
-    // Nexus diamond
-    branchG
-      .append("polygon")
-      .attr(
-        "points",
-        `${p0.x},${p0.y - 4.5} ${p0.x + 4.5},${p0.y} ${p0.x},${p0.y + 4.5} ${p0.x - 4.5},${p0.y}`
-      )
-      .attr("fill", "#fef08a")
-      .attr("stroke", "#f59e0b");
-
-    // Terminal orb
-    branchG
-      .append("circle")
-      .attr("cx", p3.x)
-      .attr("cy", p3.y)
-      .attr("r", isActive ? 7.5 : 5.5)
-      .attr("fill", color)
-      .attr("filter", "url(#d3-glow)");
-
-    branchG
-      .append("circle")
-      .attr("cx", p3.x)
-      .attr("cy", p3.y)
-      .attr("r", 2.6)
-      .attr("fill", "#ffffff");
-
-    // Dark-glass label card
-    const cardW = 248;
-    const cardH = 40;
-    const gap = 16;
-    const cardX = side === 1 ? p3.x + gap : p3.x - gap - cardW;
-    const cardY = p3.y - cardH / 2;
-    const leaderEndX = side === 1 ? cardX : cardX + cardW;
-    const labelName = repo.name.length > 26 ? `${repo.name.slice(0, 25)}…` : repo.name;
-    const statusText = isFrozen ? "FROZEN" : isActive ? "ACTIVE" : "QUIET";
-    const statusColor = isFrozen ? "#7dd3fc" : isActive ? "#34d399" : "#facc15";
-
-    branchG
-      .append("line")
-      .attr("x1", p3.x)
-      .attr("y1", p3.y)
-      .attr("x2", leaderEndX)
-      .attr("y2", p3.y)
-      .attr("stroke", color)
-      .attr("stroke-opacity", 0.45)
-      .attr("stroke-dasharray", "2 2");
-
-    const card = branchG
-      .append("g")
-      .attr("transform", `translate(${cardX}, ${cardY})`);
-    card
-      .append("rect")
-      .attr("width", cardW)
-      .attr("height", cardH)
-      .attr("rx", 8)
-      .attr("fill", "#070e23")
-      .attr("fill-opacity", 0.88)
-      .attr("stroke", color)
-      .attr("stroke-opacity", isFrozen ? 0.25 : 0.48);
-    card.append("circle").attr("cx", 13).attr("cy", 14).attr("r", 3.6).attr("fill", color);
-    card
-      .append("text")
-      .attr("x", 23)
-      .attr("y", 17.5)
-      .attr("fill", isFrozen ? "#94a3b8" : "#f8fafc")
-      .attr("font-size", 12)
-      .attr("font-weight", 700)
-      .text(labelName);
-    card
-      .append("text")
-      .attr("x", 13)
-      .attr("y", 32)
-      .attr("fill", "#94a3b8")
-      .attr("font-size", 10)
-      .text(`${repo.primaryLang} · ${repo.commits} commits${repo.stargazerCount > 0 ? ` · ★${repo.stargazerCount}` : ""}`);
-    card
-      .append("text")
-      .attr("x", cardW - 10)
-      .attr("y", 32)
-      .attr("text-anchor", "end")
-      .attr("fill", statusColor)
-      .attr("font-size", 9.5)
-      .attr("font-weight", 800)
-      .text(statusText);
-  });
-
-  // Fit initial view cleanly
-  const svgNode = svg.node();
-  const rect = svgNode.getBoundingClientRect();
-  if (rect.width > 0 && rect.height > 0) {
-    const scale = Math.min(rect.width / width, rect.height / height, 1) * 0.92;
-    const tx = (rect.width - width * scale) / 2;
-    const ty = Math.max(10, (rect.height - height * scale) / 2);
-    svg.call(zoomBehavior.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
-  }
-}
-
 function openInspector(repo) {
   const panel = document.getElementById("inspector");
   const content = document.getElementById("inspector-content");
   const statusMap = {
-    active: "🟢 Active",
-    quiet: "🟡 Quiet",
-    frozen: "❄️ Frozen (Archived)"
+    active: "Active",
+    quiet: "Quiet",
+    frozen: "Frozen (Archived)"
   };
 
   content.innerHTML = `
@@ -580,16 +686,16 @@ function openInspector(repo) {
     <div class="meta-grid">
       <div class="meta-card"><span>Primary Language</span><strong>${repo.primaryLang}</strong></div>
       <div class="meta-card"><span>Commits</span><strong>${repo.commits}</strong></div>
-      <div class="meta-card"><span>Stars</span><strong>★ ${repo.stargazerCount}</strong></div>
+      <div class="meta-card"><span>Stars</span><strong>${repo.stargazerCount}</strong></div>
       <div class="meta-card"><span>Created</span><strong>${new Date(repo.createdAtMs).toISOString().slice(0, 10)}</strong></div>
       <div class="meta-card"><span>Last Push</span><strong>${new Date(repo.pushedAtMs).toISOString().slice(0, 10)}</strong></div>
       <div class="meta-card"><span>Forks</span><strong>${repo.forkCount ?? 0}</strong></div>
     </div>
-    <strong style="font-size:12px;color:#94a3b8;">Skills &amp; Topics</strong>
+    <strong style="font-size:12px;color:#94a3b8;">Galaxy Skills &amp; Topics</strong>
     <div class="badge-list">
-      ${repo.skills.map((s) => `<span class="badge" style="border-color:${s.color}55">${s.name}</span>`).join("")}
+      ${repo.skills.map((s) => `<span class="badge" style="border-color:${s.color}66">${s.name}</span>`).join("")}
     </div>
-    <a class="open-link" href="${repo.url}" target="_blank" rel="noopener noreferrer">Open Universe on GitHub ↗</a>
+    <a class="open-link" href="${repo.url}" target="_blank" rel="noopener noreferrer">Open Universe on GitHub</a>
   `;
   panel.classList.remove("hidden");
 }
@@ -603,11 +709,7 @@ function renderTable() {
     return (va - vb) * state.sortDir;
   });
 
-  const statusMap = {
-    active: "🟢 Active",
-    quiet: "🟡 Quiet",
-    frozen: "❄️ Frozen"
-  };
+  const statusMap = { active: "Active", quiet: "Quiet", frozen: "Frozen" };
 
   tbody.innerHTML = rows
     .map(
@@ -646,7 +748,7 @@ function wireControls() {
     const pct = Number(slider.value) / 100;
     state.cutoffMs = state.minMs + (state.maxMs - state.minMs) * pct;
     updateTimeDisplay();
-    renderTree();
+    buildMultiverse3D();
     renderTable();
   };
 
@@ -655,11 +757,11 @@ function wireControls() {
     if (state.playing) {
       clearInterval(state.playTimer);
       state.playing = false;
-      playBtn.textContent = "▶ Replay";
+      playBtn.textContent = "Replay";
       return;
     }
     state.playing = true;
-    playBtn.textContent = "⏸ Pause";
+    playBtn.textContent = "Pause";
     if (Number(slider.value) >= 100) slider.value = "0";
 
     state.playTimer = setInterval(() => {
@@ -668,7 +770,7 @@ function wireControls() {
         val = 100;
         clearInterval(state.playTimer);
         state.playing = false;
-        playBtn.textContent = "▶ Replay";
+        playBtn.textContent = "Replay";
       }
       slider.value = String(val);
       slider.oninput();
@@ -677,7 +779,7 @@ function wireControls() {
 
   document.getElementById("search-input").oninput = (e) => {
     state.search = e.target.value;
-    renderTree();
+    buildMultiverse3D();
     renderTable();
   };
 
@@ -688,7 +790,7 @@ function wireControls() {
         .forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       state.selectedStatus = btn.dataset.status;
-      renderTree();
+      buildMultiverse3D();
       renderTable();
     };
   });
@@ -709,7 +811,12 @@ function wireControls() {
     };
   });
 
-  document.getElementById("reset-zoom-btn").onclick = () => renderTree();
+  document.getElementById("reset-zoom-btn").onclick = () => {
+    camera.position.set(0, 4, 38);
+    controls.target.set(0, 0, 0);
+    controls.update();
+  };
+
   document.getElementById("close-inspector").onclick = () => {
     document.getElementById("inspector").classList.add("hidden");
   };

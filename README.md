@@ -1,6 +1,6 @@
 # Taher Husain — Multiverse of Code
 
-**Software Engineer & Systems Builder** · [GitHub](https://github.com/Husain-Taher) · [LinkedIn](https://www.linkedin.com/in/taher-husain-b4077028a/) · [Interactive Multiverse Explorer](https://husain-taher.github.io/Husain-Taher/)
+**Software Engineer & Systems Builder** · [GitHub](https://github.com/Husain-Taher) · [LinkedIn](https://www.linkedin.com/in/taher-husain-b4077028a/) · [Interactive 3D Multiverse](https://husain-taher.github.io/Husain-Taher/)
 
 > *Every repository is a branching reality sprouting from the Sacred Timeline.*
 
@@ -10,7 +10,7 @@
     <img src="assets/tree.svg" alt="Taher Husain — Multiverse of Code" width="100%" />
   </a>
   <p>
-    <strong><a href="https://husain-taher.github.io/Husain-Taher/">Launch the Interactive Multiverse Explorer</a></strong> — zoom, pan, replay timeline growth, and filter by skill.
+    <strong><a href="https://husain-taher.github.io/Husain-Taher/">Launch the Interactive 3D Multiverse Explorer</a></strong> — orbit in 3D WebGL, replay timeline growth, and inspect each skill galaxy.
   </p>
 </div>
 
@@ -20,23 +20,22 @@
 
 Traditional GitHub profiles present projects as isolated, static cards that hide how an engineer's craft evolves over time. **Multiverse of Code** transforms an entire repository history into a living, cosmic **Yggdrasil / Sacred Timeline** that regenerates itself daily.
 
-Each repository emerges as a distinct branch at its creation date, scaling in reach and thickness with age and commit volume, and illuminating its technical stack as glowing nodes across the canopy.
+Each repository emerges as a luminous filament branch at its creation date, scaling in reach and intensity with age and commit volume, and expanding into a **skill-colored spiral galaxy** across the universe.
 
 ## Visual Grammar
 
 | Tree Element | Engineering Meaning |
 | :--- | :--- |
-| **Central Braided Trunk** | Chronological **Sacred Timeline** from earliest roots to present day |
-| **Branching Boughs** | Individual **repositories**, emerging at their creation date |
-| **Length & Thickness** | Repository **age** and **commit volume** |
-| **Branch Color** | Primary **programming language** |
-| **Canopy Leaf Clusters** | **Skills, frameworks, and topics** associated with each project |
+| **Braided Plasma Trunk** | Chronological **Sacred Timeline** from earliest roots to present day |
+| **Branching Filaments** | Individual **repositories**, emerging at their creation date |
+| **Reach & Density** | Repository **age** and **commit volume** |
+| **Expanding Spiral Galaxies** | **Skills, languages, and topics** radiating around each project |
 | **Energy State** | **Active** (pulsing) · **Quiet** (steady) · **Frozen** (archived) |
 
 ## Architecture
 
-- **Profile README Layer (`assets/tree.svg`)** — A 100% self-contained, plugin-free SVG with embedded cosmic starfield, recursive botanical branching, and CSS energy animations designed to run natively inside GitHub's README renderer.
-- **Interactive Explorer (`docs/`)** — A **D3.js** GitHub Pages application featuring smooth pan/zoom, a **Temporal Loom** time slider to replay growth chronologically, skill and status filters, and a detailed universe inspector.
+- **Profile README Layer (`assets/tree.svg`)** — A 100% self-contained, plugin-free SVG with procedural `feTurbulence` cosmic nebulae, braided plasma filaments, and CSS energy animations designed to run natively inside GitHub's README sandbox.
+- **Interactive 3D Explorer (`docs/`)** — A **Three.js WebGL** application with HDR bloom post-processing, 3D spiral skill galaxies, a **Temporal Loom** time-travel replay slider, skill/status filters, and a universe inspector.
 - **Automated Pipeline (`.github/workflows/update.yml`)** — Scheduled daily workflow that queries the GitHub GraphQL API, re-renders the SVG and tracker table, and syncs live data to GitHub Pages.
 
 ---
