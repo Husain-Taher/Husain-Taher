@@ -11,13 +11,21 @@
     "forkCount": 0,
     "primaryLanguage": {
       "name": "TypeScript",
-      "color": null
+      "color": "#3178c6"
     },
     "languages": {
       "nodes": [
         {
           "name": "TypeScript",
-          "color": null
+          "color": "#3178c6"
+        },
+        {
+          "name": "CSS",
+          "color": "#663399"
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a"
         }
       ]
     },
@@ -27,7 +35,7 @@
     "defaultBranchRef": {
       "target": {
         "history": {
-          "totalCount": 216
+          "totalCount": 3
         }
       }
     }
@@ -44,13 +52,25 @@
     "forkCount": 0,
     "primaryLanguage": {
       "name": "TypeScript",
-      "color": null
+      "color": "#3178c6"
     },
     "languages": {
       "nodes": [
         {
           "name": "TypeScript",
-          "color": null
+          "color": "#3178c6"
+        },
+        {
+          "name": "PLpgSQL",
+          "color": "#336790"
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "color": "#663399"
         }
       ]
     },
@@ -60,7 +80,7 @@
     "defaultBranchRef": {
       "target": {
         "history": {
-          "totalCount": 80
+          "totalCount": 4
         }
       }
     }
@@ -77,13 +97,29 @@
     "forkCount": 0,
     "primaryLanguage": {
       "name": "TypeScript",
-      "color": null
+      "color": "#3178c6"
     },
     "languages": {
       "nodes": [
         {
           "name": "TypeScript",
-          "color": null
+          "color": "#3178c6"
+        },
+        {
+          "name": "Python",
+          "color": "#3572A5"
+        },
+        {
+          "name": "CSS",
+          "color": "#663399"
+        },
+        {
+          "name": "Dockerfile",
+          "color": "#384d54"
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a"
         }
       ]
     },
@@ -93,7 +129,7 @@
     "defaultBranchRef": {
       "target": {
         "history": {
-          "totalCount": 18
+          "totalCount": 9
         }
       }
     }
@@ -110,13 +146,33 @@
     "forkCount": 0,
     "primaryLanguage": {
       "name": "Jupyter Notebook",
-      "color": null
+      "color": "#DA5B0B"
     },
     "languages": {
       "nodes": [
         {
           "name": "Jupyter Notebook",
-          "color": null
+          "color": "#DA5B0B"
+        },
+        {
+          "name": "Python",
+          "color": "#3572A5"
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a"
+        },
+        {
+          "name": "HTML",
+          "color": "#e34c26"
+        },
+        {
+          "name": "CSS",
+          "color": "#663399"
+        },
+        {
+          "name": "Dockerfile",
+          "color": "#384d54"
         }
       ]
     },
@@ -126,7 +182,7 @@
     "defaultBranchRef": {
       "target": {
         "history": {
-          "totalCount": 296
+          "totalCount": 1
         }
       }
     }
@@ -143,13 +199,17 @@
     "forkCount": 0,
     "primaryLanguage": {
       "name": "Java",
-      "color": null
+      "color": "#b07219"
     },
     "languages": {
       "nodes": [
         {
           "name": "Java",
-          "color": null
+          "color": "#b07219"
+        },
+        {
+          "name": "PowerShell",
+          "color": "#012456"
         }
       ]
     },
@@ -159,7 +219,7 @@
     "defaultBranchRef": {
       "target": {
         "history": {
-          "totalCount": 9
+          "totalCount": 3
         }
       }
     }
@@ -176,13 +236,33 @@
     "forkCount": 0,
     "primaryLanguage": {
       "name": "Python",
-      "color": null
+      "color": "#3572A5"
     },
     "languages": {
       "nodes": [
         {
           "name": "Python",
-          "color": null
+          "color": "#3572A5"
+        },
+        {
+          "name": "TypeScript",
+          "color": "#3178c6"
+        },
+        {
+          "name": "PowerShell",
+          "color": "#012456"
+        },
+        {
+          "name": "CSS",
+          "color": "#663399"
+        },
+        {
+          "name": "HTML",
+          "color": "#e34c26"
+        },
+        {
+          "name": "Dockerfile",
+          "color": "#384d54"
         }
       ]
     },
@@ -192,7 +272,7 @@
     "defaultBranchRef": {
       "target": {
         "history": {
-          "totalCount": 111
+          "totalCount": 2
         }
       }
     }
@@ -209,13 +289,33 @@
     "forkCount": 0,
     "primaryLanguage": {
       "name": "Python",
-      "color": null
+      "color": "#3572A5"
     },
     "languages": {
       "nodes": [
         {
           "name": "Python",
-          "color": null
+          "color": "#3572A5"
+        },
+        {
+          "name": "TypeScript",
+          "color": "#3178c6"
+        },
+        {
+          "name": "HTML",
+          "color": "#e34c26"
+        },
+        {
+          "name": "CSS",
+          "color": "#663399"
+        },
+        {
+          "name": "Mako",
+          "color": "#7e858d"
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a"
         }
       ]
     },
@@ -225,7 +325,7 @@
     "defaultBranchRef": {
       "target": {
         "history": {
-          "totalCount": 100
+          "totalCount": 26
         }
       }
     }
@@ -242,13 +342,29 @@
     "forkCount": 0,
     "primaryLanguage": {
       "name": "TypeScript",
-      "color": null
+      "color": "#3178c6"
     },
     "languages": {
       "nodes": [
         {
           "name": "TypeScript",
-          "color": null
+          "color": "#3178c6"
+        },
+        {
+          "name": "PLpgSQL",
+          "color": "#336790"
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "color": "#663399"
+        },
+        {
+          "name": "HTML",
+          "color": "#e34c26"
         }
       ]
     },
@@ -258,7 +374,7 @@
     "defaultBranchRef": {
       "target": {
         "history": {
-          "totalCount": 12
+          "totalCount": 9
         }
       }
     }
@@ -275,13 +391,25 @@
     "forkCount": 0,
     "primaryLanguage": {
       "name": "TypeScript",
-      "color": null
+      "color": "#3178c6"
     },
     "languages": {
       "nodes": [
         {
           "name": "TypeScript",
-          "color": null
+          "color": "#3178c6"
+        },
+        {
+          "name": "HTML",
+          "color": "#e34c26"
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "color": "#663399"
         }
       ]
     },
@@ -291,7 +419,7 @@
     "defaultBranchRef": {
       "target": {
         "history": {
-          "totalCount": 8
+          "totalCount": 2
         }
       }
     }
@@ -313,13 +441,7 @@
     "repositoryTopics": {
       "nodes": []
     },
-    "defaultBranchRef": {
-      "target": {
-        "history": {
-          "totalCount": 1
-        }
-      }
-    }
+    "defaultBranchRef": null
   },
   {
     "name": "ProjectPath-Handshake-Project-Prototype",
@@ -333,13 +455,21 @@
     "forkCount": 0,
     "primaryLanguage": {
       "name": "TypeScript",
-      "color": null
+      "color": "#3178c6"
     },
     "languages": {
       "nodes": [
         {
           "name": "TypeScript",
-          "color": null
+          "color": "#3178c6"
+        },
+        {
+          "name": "CSS",
+          "color": "#663399"
+        },
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a"
         }
       ]
     },
@@ -349,7 +479,40 @@
     "defaultBranchRef": {
       "target": {
         "history": {
-          "totalCount": 10
+          "totalCount": 3
+        }
+      }
+    }
+  },
+  {
+    "name": "Husain-Taher",
+    "description": null,
+    "url": "https://github.com/Husain-Taher/Husain-Taher",
+    "homepageUrl": null,
+    "createdAt": "2026-12-21T06:11:46Z",
+    "pushedAt": "2026-12-22T06:46:00Z",
+    "isArchived": false,
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "JavaScript",
+      "color": "#f1e05a"
+    },
+    "languages": {
+      "nodes": [
+        {
+          "name": "JavaScript",
+          "color": "#f1e05a"
+        }
+      ]
+    },
+    "repositoryTopics": {
+      "nodes": []
+    },
+    "defaultBranchRef": {
+      "target": {
+        "history": {
+          "totalCount": 6
         }
       }
     }
