@@ -81,16 +81,21 @@ function initThree() {
   controls.autoRotate = true;
   controls.autoRotateSpeed = 0.28;
 
-  // Post-processing HDR Bloom
-  composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-  const bloomPass = new UnrealBloomPass(
-    new THREE.Vector2(width, height),
-    0.95, // strength
-    0.55, // radius
-    0.18  // threshold
-  );
-  composer.addPass(bloomPass);
+  // Post-processing HDR Bloom (with safe fallback if WebGL2/float FBO is unsupported)
+  try {
+    composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(width, height),
+      0.95, // strength
+      0.55, // radius
+      0.18  // threshold
+    );
+    composer.addPass(bloomPass);
+  } catch (err) {
+    console.warn("EffectComposer/UnrealBloomPass unavailable, using standard renderer:", err);
+    composer = null;
+  }
 
   spriteTexture = createGlowSprite();
 
@@ -155,7 +160,7 @@ function onResize() {
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
   renderer.setSize(w, h);
-  composer.setSize(w, h);
+  if (composer) composer.setSize(w, h);
 }
 
 function onPointerMove(e) {
@@ -314,8 +319,8 @@ function buildMultiverse3D() {
 
     const ageYears = Math.max(0.2, (NOW - repo.createdAtMs) / (365 * DAY_MS));
     const commitFactor = Math.min(1, Math.log10(repo.commits + 1) / 2.8);
-    const reach = 6.5 + Math.min(3.5, ageYears * 0.9) + commitFactor * 4.5;
-    const rise = 1.8 + (idx % 3) * 0.8;
+    const reach = 9.2 + Math.min(4.0, ageYears * 1.1) + commitFactor * 5.2;
+    const rise = 2.0 + (idx % 3) * 0.9;
 
     const dirX = Math.cos(angle);
     const dirZ = Math.sin(angle);
@@ -438,10 +443,11 @@ function buildMultiverse3D() {
 
     multiverseGroup.add(galaxyGroup);
 
-    // Projected HTML label
+    // Projected HTML label (truncated cleanly; full name on hover & inspector)
+    const shortName = repo.name.length > 24 ? `${repo.name.slice(0, 23)}…` : repo.name;
     const labelEl = document.createElement("div");
     labelEl.className = "galaxy-label";
-    labelEl.innerHTML = `<span class="g-name">${repo.name}</span><span class="g-meta">${repo.primaryLang} · ${repo.commits} commits</span>`;
+    labelEl.innerHTML = `<span class="g-name">${shortName}</span><span class="g-meta">${repo.primaryLang} · ${repo.commits} commits</span>`;
     labelEl.onclick = () => openInspector(repo);
     labelsLayer.appendChild(labelEl);
 
@@ -503,7 +509,11 @@ function animate() {
 
   controls.update();
   updateLabels();
-  composer.render();
+  if (composer) {
+    composer.render();
+  } else {
+    renderer.render(scene, camera);
+  }
 }
 
 // Data & UI Logic
