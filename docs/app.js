@@ -63,8 +63,8 @@ function initThree() {
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x020308, 0.011);
 
-  camera = new THREE.PerspectiveCamera(52, width / height, 0.1, 400);
-  camera.position.set(0, 4, 38);
+  camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 400);
+  camera.position.set(0, 2, 46);
 
   renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setSize(width, height);
@@ -76,10 +76,9 @@ function initThree() {
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.05;
-  controls.minDistance = 10;
-  controls.maxDistance = 85;
-  controls.autoRotate = true;
-  controls.autoRotateSpeed = 0.28;
+  controls.minDistance = 12;
+  controls.maxDistance = 95;
+  controls.autoRotate = false;
 
   // Post-processing HDR Bloom (with safe fallback if WebGL2/float FBO is unsupported)
   try {
@@ -200,9 +199,9 @@ function onCanvasClick() {
 }
 
 function trunkPointAt(t) {
-  const y = -12 + t * 24;
-  const x = Math.sin(t * Math.PI * 1.6) * 0.9;
-  const z = Math.cos(t * Math.PI * 1.2) * 0.6;
+  const y = -16 + t * 32;
+  const x = Math.sin(t * Math.PI * 1.6) * 0.85;
+  const z = Math.cos(t * Math.PI * 1.2) * 0.5;
   return new THREE.Vector3(x, y, z);
 }
 
@@ -274,11 +273,11 @@ function buildMultiverse3D() {
   const rootOrigin = trunkPointAt(0);
   for (let i = 0; i < 12; i++) {
     const ang = (i / 12) * Math.PI * 2;
-    const len = 5 + (i % 3) * 2.2;
+    const len = 5.5 + (i % 3) * 2.2;
     const curve = new THREE.CatmullRomCurve3([
       rootOrigin,
-      new THREE.Vector3(Math.cos(ang) * len * 0.35, -13.5, Math.sin(ang) * len * 0.35),
-      new THREE.Vector3(Math.cos(ang) * len, -16.2, Math.sin(ang) * len)
+      new THREE.Vector3(Math.cos(ang) * len * 0.35, -17.8, Math.sin(ang) * len * 0.35),
+      new THREE.Vector3(Math.cos(ang) * len, -20.5, Math.sin(ang) * len)
     ]);
     const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(24));
     const mat = new THREE.LineBasicMaterial({
@@ -293,11 +292,11 @@ function buildMultiverse3D() {
   const crownOrigin = trunkPointAt(1);
   for (let i = 0; i < 14; i++) {
     const ang = (i / 14) * Math.PI * 2;
-    const len = 4.5 + (i % 3) * 2;
+    const len = 5 + (i % 3) * 2;
     const curve = new THREE.CatmullRomCurve3([
       crownOrigin,
-      new THREE.Vector3(Math.cos(ang) * len * 0.4, 14.2, Math.sin(ang) * len * 0.4),
-      new THREE.Vector3(Math.cos(ang) * len, 16.8, Math.sin(ang) * len)
+      new THREE.Vector3(Math.cos(ang) * len * 0.4, 18.2, Math.sin(ang) * len * 0.4),
+      new THREE.Vector3(Math.cos(ang) * len, 21.0, Math.sin(ang) * len)
     ]);
     const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(24));
     const mat = new THREE.LineBasicMaterial({
@@ -313,32 +312,30 @@ function buildMultiverse3D() {
   const labelsLayer = document.getElementById("labels-layer");
 
   visible.forEach((repo, idx) => {
-    const tTrunk = visible.length === 1 ? 0.5 : 0.1 + (idx / (visible.length - 1)) * 0.8;
+    const tTrunk = visible.length === 1 ? 0.5 : 0.06 + (idx / (visible.length - 1)) * 0.88;
     const origin = trunkPointAt(tTrunk);
-    const angle = idx * GOLDEN_ANGLE;
+    const side = idx % 2 === 0 ? -1 : 1;
 
     const ageYears = Math.max(0.2, (NOW - repo.createdAtMs) / (365 * DAY_MS));
     const commitFactor = Math.min(1, Math.log10(repo.commits + 1) / 2.8);
-    const reach = 9.2 + Math.min(4.0, ageYears * 1.1) + commitFactor * 5.2;
-    const rise = 2.0 + (idx % 3) * 0.9;
-
-    const dirX = Math.cos(angle);
-    const dirZ = Math.sin(angle);
+    const reachX = 11.5 + Math.min(4.2, ageYears * 1.1) + commitFactor * 5.5;
+    const depthZ = Math.sin(idx * 1.35) * 4.2;
+    const rise = 2.1 + (idx % 3) * 0.85;
 
     const p1 = new THREE.Vector3(
-      origin.x + dirX * reach * 0.28,
+      origin.x + side * reachX * 0.28,
       origin.y + rise * 0.55,
-      origin.z + dirZ * reach * 0.28
+      origin.z + depthZ * 0.28
     );
     const p2 = new THREE.Vector3(
-      origin.x + dirX * reach * 0.65,
-      origin.y + rise * 1.15,
-      origin.z + dirZ * reach * 0.65
+      origin.x + side * reachX * 0.65,
+      origin.y + rise * 1.12,
+      origin.z + depthZ * 0.65
     );
     const tip = new THREE.Vector3(
-      origin.x + dirX * reach,
-      origin.y + rise * 0.85,
-      origin.z + dirZ * reach
+      origin.x + side * reachX,
+      origin.y + rise * 0.82,
+      origin.z + depthZ
     );
 
     const isFrozen = repo.status === "frozen";
@@ -468,9 +465,10 @@ function updateLabels() {
   const h = container.clientHeight;
   const tempV = new THREE.Vector3();
 
+  const projected = [];
   galaxyEntries.forEach(({ galaxyGroup, labelEl }) => {
     galaxyGroup.getWorldPosition(tempV);
-    tempV.y += 1.3;
+    tempV.y += 1.45;
     tempV.project(camera);
 
     if (tempV.z > 1) {
@@ -478,11 +476,41 @@ function updateLabels() {
       return;
     }
 
-    const x = (tempV.x * 0.5 + 0.5) * w;
-    const y = (-tempV.y * 0.5 + 0.5) * h;
+    const rawX = (tempV.x * 0.5 + 0.5) * w;
+    const rawY = (-tempV.y * 0.5 + 0.5) * h;
+    // Push label slightly outward from center trunk
+    const x = rawX + (rawX >= w / 2 ? 18 : -18);
+    projected.push({
+      labelEl,
+      x,
+      y: rawY,
+      w: labelEl.offsetWidth || 160,
+      h: labelEl.offsetHeight || 34
+    });
+  });
+
+  // 2D collision-avoidance pass so labels never overlap
+  projected.sort((a, b) => a.y - b.y);
+  for (let pass = 0; pass < 3; pass++) {
+    for (let i = 0; i < projected.length; i++) {
+      for (let j = i + 1; j < projected.length; j++) {
+        const a = projected[i];
+        const b = projected[j];
+        const overlapX = Math.abs(a.x - b.x) < (a.w + b.w) * 0.48;
+        const overlapY = Math.abs(a.y - b.y) < (a.h + b.h) * 0.55;
+        if (overlapX && overlapY) {
+          const push = ((a.h + b.h) * 0.55 - Math.abs(a.y - b.y)) * 0.55 + 2;
+          a.y -= push;
+          b.y += push;
+        }
+      }
+    }
+  }
+
+  projected.forEach(({ labelEl, x, y }) => {
     labelEl.style.left = `${x}px`;
     labelEl.style.top = `${y}px`;
-    labelEl.style.opacity = "0.92";
+    labelEl.style.opacity = "0.94";
   });
 }
 
@@ -822,7 +850,7 @@ function wireControls() {
   });
 
   document.getElementById("reset-zoom-btn").onclick = () => {
-    camera.position.set(0, 4, 38);
+    camera.position.set(0, 2, 46);
     controls.target.set(0, 0, 0);
     controls.update();
   };
