@@ -90,7 +90,7 @@
 
   <!-- Editorial Header -->
   <text x="660" y="42" text-anchor="middle" fill="#fef9c3" font-size="22" font-weight="800" letter-spacing="5" filter="url(#bloom)">MULTIVERSE OF CODE</text>
-  <text x="660" y="64" text-anchor="middle" fill="#94a3b8" font-size="11.5" letter-spacing="1">Taher Husain · 12 Universes · 68 Commits · 1 Stars</text>
+  <text x="660" y="64" text-anchor="middle" fill="#94a3b8" font-size="11.5" letter-spacing="1">Taher Husain · 12 Universes · 69 Commits · 1 Stars</text>
 
   <!-- Yggdrasil Roots, Crown & Sacred Timeline Plasma Filaments -->
   <g filter="url(#bloom)"><path d="M 660.0 1070 C 627.0 1140.7, 562.5 1162.4, 510.0 1178.8" fill="none" stroke="#34d399" stroke-width="1.57" opacity="0.55" stroke-linecap="round"/>
@@ -265,113 +265,113 @@
   
       <g class="universe-branch">
         <!-- Wide ambient filament glow -->
-        <path d="M 673.7 878 C 625.1 839.4, 545.6 805.5, 452.7 824.2" fill="none" stroke="#38bdf8" stroke-width="9" opacity="0.16" filter="url(#bloom)"/>
-        <path d="M 673.7 875.6 C 625.1 832.6, 545.6 810.8, 452.7 824.2" fill="none" stroke="#ffffff" stroke-width="1.00" opacity="0.88" stroke-linecap="round"/>
-        <path d="M 673.7 877.2 C 625.1 837.1, 545.6 807.3, 452.7 824.2" fill="none" stroke="#38bdf8" stroke-width="1.79" opacity="0.62" stroke-linecap="round"/>
-        <path d="M 673.7 878.8 C 625.1 841.6, 545.6 803.8, 452.7 824.2" fill="none" stroke="#34d399" stroke-width="1.79" opacity="0.62" stroke-linecap="round"/>
-        <path d="M 673.7 880.4 C 625.1 846.1, 545.6 800.3, 452.7 824.2" fill="none" stroke="#38bdf8" stroke-width="1.79" opacity="0.62" stroke-linecap="round"/>
+        <path d="M 673.7 878 C 624.9 839.4, 545.0 805.5, 451.7 824.2" fill="none" stroke="#38bdf8" stroke-width="9" opacity="0.16" filter="url(#bloom)"/>
+        <path d="M 673.7 875.6 C 624.9 832.6, 545.0 810.8, 451.7 824.2" fill="none" stroke="#ffffff" stroke-width="1.00" opacity="0.88" stroke-linecap="round"/>
+        <path d="M 673.7 877.2 C 624.9 837.1, 545.0 807.3, 451.7 824.2" fill="none" stroke="#38bdf8" stroke-width="1.79" opacity="0.62" stroke-linecap="round"/>
+        <path d="M 673.7 878.8 C 624.9 841.6, 545.0 803.8, 451.7 824.2" fill="none" stroke="#34d399" stroke-width="1.79" opacity="0.62" stroke-linecap="round"/>
+        <path d="M 673.7 880.4 C 624.9 846.1, 545.0 800.3, 451.7 824.2" fill="none" stroke="#38bdf8" stroke-width="1.79" opacity="0.62" stroke-linecap="round"/>
         
         <!-- Nexus ignition point on Sacred Timeline -->
         <circle cx="673.7" cy="878" r="4.5" fill="#fef08a" opacity="0.5" filter="url(#bloom)"/>
         <circle cx="673.7" cy="878" r="1.8" fill="#ffffff"/>
         <!-- Expanding Skill Galaxy -->
-        <ellipse cx="452.7" cy="824.2" rx="43.9" ry="25.8" transform="rotate(2.2 452.7 824.2)" fill="#38bdf8" opacity="0.2" filter="url(#galaxy-blur)"/>
-      <ellipse cx="452.7" cy="824.2" rx="28.8" ry="16.7" transform="rotate(27.2 452.7 824.2)" fill="#34d399" opacity="0.18" filter="url(#galaxy-blur)"/>
-      <circle cx="458.6" cy="824.3" r="1.80" fill="#34d399" opacity="0.90"/>
-      <circle cx="448.2" cy="823.8" r="1.76" fill="#38bdf8" opacity="0.89"/>
-      <circle cx="458.7" cy="825.1" r="1.72" fill="#38bdf8" opacity="0.87"/>
-      <circle cx="445.3" cy="822.6" r="1.69" fill="#34d399" opacity="0.86"/>
-      <circle cx="459.7" cy="826.1" r="1.65" fill="#38bdf8" opacity="0.84"/>
-      <circle cx="444.1" cy="821.1" r="1.61" fill="#ffffff" opacity="0.83"/>
-      <circle cx="460.1" cy="827.4" r="1.57" fill="#34d399" opacity="0.81"/>
-      <circle cx="445.5" cy="820.3" r="1.53" fill="#38bdf8" opacity="0.80"/>
-      <circle cx="461.2" cy="829.7" r="1.49" fill="#38bdf8" opacity="0.78"/>
-      <circle cx="447.2" cy="819.7" r="1.46" fill="#34d399" opacity="0.77"/>
-      <circle cx="459.3" cy="830.8" r="1.42" fill="#ffffff" opacity="0.75"/>
-      <circle cx="447.8" cy="817.8" r="1.38" fill="#38bdf8" opacity="0.74"/>
-      <circle cx="456.4" cy="830.6" r="1.34" fill="#34d399" opacity="0.73"/>
-      <circle cx="449.8" cy="816.6" r="1.30" fill="#38bdf8" opacity="0.71"/>
-      <circle cx="454.5" cy="832.5" r="1.26" fill="#38bdf8" opacity="0.70"/>
-      <circle cx="452.4" cy="814.6" r="1.23" fill="#34d399" opacity="0.68"/>
-      <circle cx="451.3" cy="834.8" r="1.19" fill="#38bdf8" opacity="0.67"/>
-      <circle cx="455.7" cy="814.5" r="1.15" fill="#38bdf8" opacity="0.65"/>
-      <circle cx="448.1" cy="833.6" r="1.11" fill="#34d399" opacity="0.64"/>
-      <circle cx="460.3" cy="813.1" r="1.07" fill="#38bdf8" opacity="0.62"/>
-      <circle cx="443.6" cy="834.4" r="1.04" fill="#ffffff" opacity="0.61"/>
-      <circle cx="462.7" cy="815.3" r="1.00" fill="#34d399" opacity="0.59"/>
-      <circle cx="439.3" cy="833.8" r="0.96" fill="#38bdf8" opacity="0.58"/>
-      <circle cx="467.5" cy="815.5" r="0.92" fill="#38bdf8" opacity="0.57"/>
-      <circle cx="435.0" cy="832.7" r="0.88" fill="#34d399" opacity="0.55"/>
-      <circle cx="470.2" cy="817.4" r="0.84" fill="#ffffff" opacity="0.54"/>
-      <circle cx="432.9" cy="830.4" r="0.81" fill="#38bdf8" opacity="0.52"/>
-      <circle cx="474.1" cy="819.1" r="0.77" fill="#34d399" opacity="0.51"/>
-      <circle cx="428.4" cy="828.4" r="0.73" fill="#38bdf8" opacity="0.49"/>
-      <circle cx="479.6" cy="821.1" r="0.69" fill="#38bdf8" opacity="0.48"/>
-      <circle cx="426.8" cy="825.6" r="0.65" fill="#34d399" opacity="0.46"/>
-      <circle cx="481.6" cy="824.3" r="0.61" fill="#38bdf8" opacity="0.45"/>
-      <circle cx="423.4" cy="822.3" r="0.58" fill="#38bdf8" opacity="0.43"/>
-      <circle cx="482.4" cy="827.8" r="0.54" fill="#34d399" opacity="0.42"/>
-      <circle cx="452.7" cy="824.2" r="5" fill="#38bdf8" opacity="0.85" filter="url(#bloom)" class=""/>
-      <circle cx="452.7" cy="824.2" r="2.3" fill="#ffffff" opacity="0.98"/>
+        <ellipse cx="451.7" cy="824.2" rx="43.9" ry="25.8" transform="rotate(2.2 451.7 824.2)" fill="#38bdf8" opacity="0.2" filter="url(#galaxy-blur)"/>
+      <ellipse cx="451.7" cy="824.2" rx="28.8" ry="16.7" transform="rotate(27.2 451.7 824.2)" fill="#34d399" opacity="0.18" filter="url(#galaxy-blur)"/>
+      <circle cx="457.6" cy="824.3" r="1.80" fill="#34d399" opacity="0.90"/>
+      <circle cx="447.2" cy="823.8" r="1.76" fill="#38bdf8" opacity="0.89"/>
+      <circle cx="457.7" cy="825.1" r="1.72" fill="#38bdf8" opacity="0.87"/>
+      <circle cx="444.3" cy="822.6" r="1.69" fill="#34d399" opacity="0.86"/>
+      <circle cx="458.7" cy="826.1" r="1.65" fill="#38bdf8" opacity="0.84"/>
+      <circle cx="443.1" cy="821.1" r="1.61" fill="#ffffff" opacity="0.83"/>
+      <circle cx="459.1" cy="827.4" r="1.57" fill="#34d399" opacity="0.81"/>
+      <circle cx="444.5" cy="820.3" r="1.53" fill="#38bdf8" opacity="0.80"/>
+      <circle cx="460.2" cy="829.7" r="1.49" fill="#38bdf8" opacity="0.78"/>
+      <circle cx="446.2" cy="819.7" r="1.46" fill="#34d399" opacity="0.77"/>
+      <circle cx="458.3" cy="830.8" r="1.42" fill="#ffffff" opacity="0.75"/>
+      <circle cx="446.8" cy="817.8" r="1.38" fill="#38bdf8" opacity="0.74"/>
+      <circle cx="455.4" cy="830.6" r="1.34" fill="#34d399" opacity="0.73"/>
+      <circle cx="448.8" cy="816.6" r="1.30" fill="#38bdf8" opacity="0.71"/>
+      <circle cx="453.5" cy="832.5" r="1.26" fill="#38bdf8" opacity="0.70"/>
+      <circle cx="451.4" cy="814.6" r="1.23" fill="#34d399" opacity="0.68"/>
+      <circle cx="450.3" cy="834.8" r="1.19" fill="#38bdf8" opacity="0.67"/>
+      <circle cx="454.7" cy="814.5" r="1.15" fill="#38bdf8" opacity="0.65"/>
+      <circle cx="447.1" cy="833.6" r="1.11" fill="#34d399" opacity="0.64"/>
+      <circle cx="459.3" cy="813.1" r="1.07" fill="#38bdf8" opacity="0.62"/>
+      <circle cx="442.6" cy="834.4" r="1.04" fill="#ffffff" opacity="0.61"/>
+      <circle cx="461.7" cy="815.3" r="1.00" fill="#34d399" opacity="0.59"/>
+      <circle cx="438.3" cy="833.8" r="0.96" fill="#38bdf8" opacity="0.58"/>
+      <circle cx="466.5" cy="815.5" r="0.92" fill="#38bdf8" opacity="0.57"/>
+      <circle cx="434.0" cy="832.7" r="0.88" fill="#34d399" opacity="0.55"/>
+      <circle cx="469.2" cy="817.4" r="0.84" fill="#ffffff" opacity="0.54"/>
+      <circle cx="431.9" cy="830.4" r="0.81" fill="#38bdf8" opacity="0.52"/>
+      <circle cx="473.1" cy="819.1" r="0.77" fill="#34d399" opacity="0.51"/>
+      <circle cx="427.4" cy="828.4" r="0.73" fill="#38bdf8" opacity="0.49"/>
+      <circle cx="478.6" cy="821.1" r="0.69" fill="#38bdf8" opacity="0.48"/>
+      <circle cx="425.8" cy="825.6" r="0.65" fill="#34d399" opacity="0.46"/>
+      <circle cx="480.6" cy="824.3" r="0.61" fill="#38bdf8" opacity="0.45"/>
+      <circle cx="422.4" cy="822.3" r="0.58" fill="#38bdf8" opacity="0.43"/>
+      <circle cx="481.4" cy="827.8" r="0.54" fill="#34d399" opacity="0.42"/>
+      <circle cx="451.7" cy="824.2" r="5" fill="#38bdf8" opacity="0.85" filter="url(#bloom)" class=""/>
+      <circle cx="451.7" cy="824.2" r="2.3" fill="#ffffff" opacity="0.98"/>
         <!-- Borderless Editorial Typography -->
-        <text x="418.7" y="820.2" text-anchor="end" fill="#f8fafc" font-size="13" font-weight="700" letter-spacing="0.3" class="halo-text">lucid-observatory</text>
-        <text x="418.7" y="835.2" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="500" class="halo-text">TypeScript · 9 commits · <tspan fill="#fde047" font-weight="700">Quiet</tspan></text>
+        <text x="417.7" y="820.2" text-anchor="end" fill="#f8fafc" font-size="13" font-weight="700" letter-spacing="0.3" class="halo-text">lucid-observatory</text>
+        <text x="417.7" y="835.2" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="500" class="halo-text">TypeScript · 9 commits · <tspan fill="#fde047" font-weight="700">Quiet</tspan></text>
       </g>
     
   
       <g class="universe-branch">
         <!-- Wide ambient filament glow -->
-        <path d="M 675.8 806 C 721.1 774.6, 795.3 747.2, 881.8 762.3" fill="none" stroke="#f97316" stroke-width="9" opacity="0.16" filter="url(#bloom)"/>
-        <path d="M 675.8 803.6 C 721.1 767.9, 795.3 752.5, 881.8 762.3" fill="none" stroke="#ffffff" stroke-width="1.00" opacity="0.88" stroke-linecap="round"/>
-        <path d="M 675.8 805.2 C 721.1 772.4, 795.3 749.0, 881.8 762.3" fill="none" stroke="#f97316" stroke-width="1.42" opacity="0.62" stroke-linecap="round"/>
-        <path d="M 675.8 806.8 C 721.1 776.9, 795.3 745.4, 881.8 762.3" fill="none" stroke="#34d399" stroke-width="1.42" opacity="0.62" stroke-linecap="round"/>
-        <path d="M 675.8 808.4 C 721.1 781.4, 795.3 741.9, 881.8 762.3" fill="none" stroke="#f97316" stroke-width="1.42" opacity="0.62" stroke-linecap="round"/>
+        <path d="M 675.8 806 C 721.3 774.6, 795.9 747.2, 882.8 762.3" fill="none" stroke="#f97316" stroke-width="9" opacity="0.16" filter="url(#bloom)"/>
+        <path d="M 675.8 803.6 C 721.3 767.9, 795.9 752.5, 882.8 762.3" fill="none" stroke="#ffffff" stroke-width="1.00" opacity="0.88" stroke-linecap="round"/>
+        <path d="M 675.8 805.2 C 721.3 772.4, 795.9 749.0, 882.8 762.3" fill="none" stroke="#f97316" stroke-width="1.42" opacity="0.62" stroke-linecap="round"/>
+        <path d="M 675.8 806.8 C 721.3 776.9, 795.9 745.4, 882.8 762.3" fill="none" stroke="#34d399" stroke-width="1.42" opacity="0.62" stroke-linecap="round"/>
+        <path d="M 675.8 808.4 C 721.3 781.4, 795.9 741.9, 882.8 762.3" fill="none" stroke="#f97316" stroke-width="1.42" opacity="0.62" stroke-linecap="round"/>
         
         <!-- Nexus ignition point on Sacred Timeline -->
         <circle cx="675.8" cy="806" r="4.5" fill="#fef08a" opacity="0.5" filter="url(#bloom)"/>
         <circle cx="675.8" cy="806" r="1.8" fill="#ffffff"/>
         <!-- Expanding Skill Galaxy -->
-        <ellipse cx="881.8" cy="762.3" rx="37.4" ry="21.9" transform="rotate(-11.0 881.8 762.3)" fill="#f97316" opacity="0.2" filter="url(#galaxy-blur)"/>
-      <ellipse cx="881.8" cy="762.3" rx="24.5" ry="14.2" transform="rotate(14.0 881.8 762.3)" fill="#34d399" opacity="0.18" filter="url(#galaxy-blur)"/>
-      <circle cx="886.0" cy="761.7" r="1.80" fill="#34d399" opacity="0.90"/>
-      <circle cx="879.2" cy="762.5" r="1.76" fill="#f97316" opacity="0.89"/>
-      <circle cx="889.2" cy="762.1" r="1.72" fill="#f97316" opacity="0.87"/>
-      <circle cx="873.8" cy="762.1" r="1.69" fill="#34d399" opacity="0.86"/>
-      <circle cx="887.0" cy="762.8" r="1.65" fill="#f97316" opacity="0.84"/>
-      <circle cx="875.6" cy="761.4" r="1.61" fill="#ffffff" opacity="0.83"/>
-      <circle cx="889.3" cy="763.9" r="1.57" fill="#34d399" opacity="0.81"/>
-      <circle cx="874.5" cy="760.2" r="1.53" fill="#f97316" opacity="0.80"/>
-      <circle cx="889.8" cy="765.2" r="1.49" fill="#f97316" opacity="0.78"/>
-      <circle cx="874.8" cy="759.2" r="1.46" fill="#34d399" opacity="0.77"/>
-      <circle cx="887.8" cy="765.6" r="1.42" fill="#ffffff" opacity="0.75"/>
-      <circle cx="875.9" cy="758.4" r="1.38" fill="#f97316" opacity="0.74"/>
-      <circle cx="888.1" cy="767.5" r="1.34" fill="#34d399" opacity="0.73"/>
-      <circle cx="875.8" cy="756.2" r="1.30" fill="#f97316" opacity="0.71"/>
-      <circle cx="886.4" cy="768.4" r="1.26" fill="#f97316" opacity="0.70"/>
-      <circle cx="878.0" cy="755.6" r="1.23" fill="#34d399" opacity="0.68"/>
-      <circle cx="885.3" cy="771.7" r="1.19" fill="#f97316" opacity="0.67"/>
-      <circle cx="880.0" cy="753.4" r="1.15" fill="#f97316" opacity="0.65"/>
-      <circle cx="882.1" cy="772.7" r="1.11" fill="#34d399" opacity="0.64"/>
-      <circle cx="883.3" cy="752.1" r="1.07" fill="#f97316" opacity="0.62"/>
-      <circle cx="878.9" cy="771.4" r="1.04" fill="#ffffff" opacity="0.61"/>
-      <circle cx="886.8" cy="752.4" r="1.00" fill="#34d399" opacity="0.59"/>
-      <circle cx="875.3" cy="771.6" r="0.96" fill="#f97316" opacity="0.58"/>
-      <circle cx="890.1" cy="753.2" r="0.92" fill="#f97316" opacity="0.57"/>
-      <circle cx="871.4" cy="771.4" r="0.88" fill="#34d399" opacity="0.55"/>
-      <circle cx="894.3" cy="753.4" r="0.84" fill="#ffffff" opacity="0.54"/>
-      <circle cx="867.2" cy="770.8" r="0.81" fill="#f97316" opacity="0.52"/>
-      <circle cx="897.3" cy="755.0" r="0.77" fill="#34d399" opacity="0.51"/>
-      <circle cx="863.2" cy="769.5" r="0.73" fill="#f97316" opacity="0.49"/>
-      <circle cx="903.7" cy="755.6" r="0.69" fill="#f97316" opacity="0.48"/>
-      <circle cx="862.4" cy="766.9" r="0.65" fill="#34d399" opacity="0.46"/>
-      <circle cx="904.1" cy="758.5" r="0.61" fill="#f97316" opacity="0.45"/>
-      <circle cx="856.7" cy="765.0" r="0.58" fill="#f97316" opacity="0.43"/>
-      <circle cx="906.4" cy="761.1" r="0.54" fill="#34d399" opacity="0.42"/>
-      <circle cx="881.8" cy="762.3" r="5" fill="#f97316" opacity="0.85" filter="url(#bloom)" class=""/>
-      <circle cx="881.8" cy="762.3" r="2.3" fill="#ffffff" opacity="0.98"/>
+        <ellipse cx="882.8" cy="762.3" rx="37.4" ry="21.9" transform="rotate(-11.0 882.8 762.3)" fill="#f97316" opacity="0.2" filter="url(#galaxy-blur)"/>
+      <ellipse cx="882.8" cy="762.3" rx="24.5" ry="14.2" transform="rotate(14.0 882.8 762.3)" fill="#34d399" opacity="0.18" filter="url(#galaxy-blur)"/>
+      <circle cx="887.0" cy="761.7" r="1.80" fill="#34d399" opacity="0.90"/>
+      <circle cx="880.2" cy="762.5" r="1.76" fill="#f97316" opacity="0.89"/>
+      <circle cx="890.2" cy="762.1" r="1.72" fill="#f97316" opacity="0.87"/>
+      <circle cx="874.8" cy="762.1" r="1.69" fill="#34d399" opacity="0.86"/>
+      <circle cx="888.0" cy="762.8" r="1.65" fill="#f97316" opacity="0.84"/>
+      <circle cx="876.6" cy="761.4" r="1.61" fill="#ffffff" opacity="0.83"/>
+      <circle cx="890.3" cy="763.9" r="1.57" fill="#34d399" opacity="0.81"/>
+      <circle cx="875.5" cy="760.2" r="1.53" fill="#f97316" opacity="0.80"/>
+      <circle cx="890.8" cy="765.2" r="1.49" fill="#f97316" opacity="0.78"/>
+      <circle cx="875.8" cy="759.2" r="1.46" fill="#34d399" opacity="0.77"/>
+      <circle cx="888.8" cy="765.6" r="1.42" fill="#ffffff" opacity="0.75"/>
+      <circle cx="876.9" cy="758.4" r="1.38" fill="#f97316" opacity="0.74"/>
+      <circle cx="889.1" cy="767.5" r="1.34" fill="#34d399" opacity="0.73"/>
+      <circle cx="876.8" cy="756.2" r="1.30" fill="#f97316" opacity="0.71"/>
+      <circle cx="887.4" cy="768.4" r="1.26" fill="#f97316" opacity="0.70"/>
+      <circle cx="879.0" cy="755.6" r="1.23" fill="#34d399" opacity="0.68"/>
+      <circle cx="886.3" cy="771.7" r="1.19" fill="#f97316" opacity="0.67"/>
+      <circle cx="881.0" cy="753.4" r="1.15" fill="#f97316" opacity="0.65"/>
+      <circle cx="883.1" cy="772.7" r="1.11" fill="#34d399" opacity="0.64"/>
+      <circle cx="884.3" cy="752.1" r="1.07" fill="#f97316" opacity="0.62"/>
+      <circle cx="879.9" cy="771.4" r="1.04" fill="#ffffff" opacity="0.61"/>
+      <circle cx="887.8" cy="752.4" r="1.00" fill="#34d399" opacity="0.59"/>
+      <circle cx="876.3" cy="771.6" r="0.96" fill="#f97316" opacity="0.58"/>
+      <circle cx="891.1" cy="753.2" r="0.92" fill="#f97316" opacity="0.57"/>
+      <circle cx="872.4" cy="771.4" r="0.88" fill="#34d399" opacity="0.55"/>
+      <circle cx="895.3" cy="753.4" r="0.84" fill="#ffffff" opacity="0.54"/>
+      <circle cx="868.2" cy="770.8" r="0.81" fill="#f97316" opacity="0.52"/>
+      <circle cx="898.3" cy="755.0" r="0.77" fill="#34d399" opacity="0.51"/>
+      <circle cx="864.2" cy="769.5" r="0.73" fill="#f97316" opacity="0.49"/>
+      <circle cx="904.7" cy="755.6" r="0.69" fill="#f97316" opacity="0.48"/>
+      <circle cx="863.4" cy="766.9" r="0.65" fill="#34d399" opacity="0.46"/>
+      <circle cx="905.1" cy="758.5" r="0.61" fill="#f97316" opacity="0.45"/>
+      <circle cx="857.7" cy="765.0" r="0.58" fill="#f97316" opacity="0.43"/>
+      <circle cx="907.4" cy="761.1" r="0.54" fill="#34d399" opacity="0.42"/>
+      <circle cx="882.8" cy="762.3" r="5" fill="#f97316" opacity="0.85" filter="url(#bloom)" class=""/>
+      <circle cx="882.8" cy="762.3" r="2.3" fill="#ffffff" opacity="0.98"/>
         <!-- Borderless Editorial Typography -->
-        <text x="915.8" y="758.3" text-anchor="start" fill="#f8fafc" font-size="13" font-weight="700" letter-spacing="0.3" class="halo-text">Texas-Air-Quality-E-STGCN-S…</text>
-        <text x="915.8" y="773.3" text-anchor="start" fill="#94a3b8" font-size="10.5" font-weight="500" class="halo-text">Jupyter Notebook · 1 commits · <tspan fill="#fde047" font-weight="700">Quiet</tspan></text>
+        <text x="916.8" y="758.3" text-anchor="start" fill="#f8fafc" font-size="13" font-weight="700" letter-spacing="0.3" class="halo-text">Texas-Air-Quality-E-STGCN-S…</text>
+        <text x="916.8" y="773.3" text-anchor="start" fill="#94a3b8" font-size="10.5" font-weight="500" class="halo-text">Jupyter Notebook · 1 commits · <tspan fill="#fde047" font-weight="700">Quiet</tspan></text>
       </g>
     
   
@@ -769,57 +769,57 @@
   
       <g class="universe-branch">
         <!-- Wide ambient filament glow -->
-        <path d="M 644.6 230 C 692.3 196.4, 770.4 167.0, 861.6 183.2" fill="none" stroke="#fbbf24" stroke-width="9" opacity="0.16" filter="url(#bloom)"/>
-        <path d="M 644.6 227.6 C 692.3 189.7, 770.4 172.3, 861.6 183.2" fill="none" stroke="#ffffff" stroke-width="1.50" opacity="0.88" stroke-linecap="round"/>
-        <path d="M 644.6 229.2 C 692.3 194.2, 770.4 168.8, 861.6 183.2" fill="none" stroke="#fbbf24" stroke-width="1.70" opacity="0.62" stroke-linecap="round"/>
-        <path d="M 644.6 230.8 C 692.3 198.6, 770.4 165.2, 861.6 183.2" fill="none" stroke="#fde047" stroke-width="1.70" opacity="0.62" stroke-linecap="round"/>
-        <path d="M 644.6 232.4 C 692.3 203.1, 770.4 161.7, 861.6 183.2" fill="none" stroke="#fbbf24" stroke-width="1.70" opacity="0.62" stroke-linecap="round"/>
-        <path d="M 644.6 230 C 692.3 196.4, 770.4 167.0, 861.6 183.2" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.85" class="energy-pulse" style="animation-delay:0.88s"/>
+        <path d="M 644.6 230 C 692.5 196.4, 771.0 167.0, 862.6 183.2" fill="none" stroke="#fbbf24" stroke-width="9" opacity="0.16" filter="url(#bloom)"/>
+        <path d="M 644.6 227.6 C 692.5 189.7, 771.0 172.3, 862.6 183.2" fill="none" stroke="#ffffff" stroke-width="1.50" opacity="0.88" stroke-linecap="round"/>
+        <path d="M 644.6 229.2 C 692.5 194.2, 771.0 168.8, 862.6 183.2" fill="none" stroke="#fbbf24" stroke-width="1.73" opacity="0.62" stroke-linecap="round"/>
+        <path d="M 644.6 230.8 C 692.5 198.6, 771.0 165.2, 862.6 183.2" fill="none" stroke="#fde047" stroke-width="1.73" opacity="0.62" stroke-linecap="round"/>
+        <path d="M 644.6 232.4 C 692.5 203.1, 771.0 161.7, 862.6 183.2" fill="none" stroke="#fbbf24" stroke-width="1.73" opacity="0.62" stroke-linecap="round"/>
+        <path d="M 644.6 230 C 692.5 196.4, 771.0 167.0, 862.6 183.2" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.85" class="energy-pulse" style="animation-delay:0.88s"/>
         <!-- Nexus ignition point on Sacred Timeline -->
         <circle cx="644.6" cy="230" r="4.5" fill="#fef08a" opacity="0.5" filter="url(#bloom)"/>
         <circle cx="644.6" cy="230" r="1.8" fill="#ffffff"/>
         <!-- Expanding Skill Galaxy -->
-        <ellipse cx="861.6" cy="183.2" rx="42.3" ry="24.8" transform="rotate(12.8 861.6 183.2)" fill="#fbbf24" opacity="0.2" filter="url(#galaxy-blur)"/>
-      <ellipse cx="861.6" cy="183.2" rx="27.7" ry="16.1" transform="rotate(37.8 861.6 183.2)" fill="#fde047" opacity="0.18" filter="url(#galaxy-blur)"/>
-      <circle cx="864.3" cy="183.7" r="1.80" fill="#fde047" opacity="0.90"/>
-      <circle cx="858.6" cy="182.5" r="1.76" fill="#fbbf24" opacity="0.89"/>
-      <circle cx="865.9" cy="184.5" r="1.72" fill="#fbbf24" opacity="0.87"/>
-      <circle cx="854.2" cy="180.4" r="1.69" fill="#fde047" opacity="0.86"/>
-      <circle cx="866.7" cy="185.6" r="1.65" fill="#fbbf24" opacity="0.84"/>
-      <circle cx="854.9" cy="179.4" r="1.61" fill="#ffffff" opacity="0.83"/>
-      <circle cx="865.6" cy="186.1" r="1.57" fill="#fde047" opacity="0.81"/>
-      <circle cx="855.6" cy="178.0" r="1.53" fill="#fbbf24" opacity="0.80"/>
-      <circle cx="866.5" cy="188.6" r="1.49" fill="#fbbf24" opacity="0.78"/>
-      <circle cx="858.1" cy="178.3" r="1.46" fill="#fde047" opacity="0.77"/>
-      <circle cx="864.5" cy="189.0" r="1.42" fill="#ffffff" opacity="0.75"/>
-      <circle cx="859.3" cy="176.2" r="1.38" fill="#fbbf24" opacity="0.74"/>
-      <circle cx="862.8" cy="191.6" r="1.34" fill="#fde047" opacity="0.73"/>
-      <circle cx="861.7" cy="175.1" r="1.30" fill="#fbbf24" opacity="0.71"/>
-      <circle cx="860.0" cy="191.3" r="1.26" fill="#fbbf24" opacity="0.70"/>
-      <circle cx="864.7" cy="174.7" r="1.23" fill="#fde047" opacity="0.68"/>
-      <circle cx="855.9" cy="193.4" r="1.19" fill="#fbbf24" opacity="0.67"/>
-      <circle cx="868.4" cy="174.1" r="1.15" fill="#fbbf24" opacity="0.65"/>
-      <circle cx="851.9" cy="193.1" r="1.11" fill="#fde047" opacity="0.64"/>
-      <circle cx="871.2" cy="175.3" r="1.07" fill="#fbbf24" opacity="0.62"/>
-      <circle cx="848.5" cy="192.0" r="1.04" fill="#ffffff" opacity="0.61"/>
-      <circle cx="875.6" cy="175.5" r="1.00" fill="#fde047" opacity="0.59"/>
-      <circle cx="845.1" cy="190.6" r="0.96" fill="#fbbf24" opacity="0.58"/>
-      <circle cx="881.3" cy="176.1" r="0.92" fill="#fbbf24" opacity="0.57"/>
-      <circle cx="840.7" cy="189.2" r="0.88" fill="#fde047" opacity="0.55"/>
-      <circle cx="884.6" cy="178.2" r="0.84" fill="#ffffff" opacity="0.54"/>
-      <circle cx="838.7" cy="186.7" r="0.81" fill="#fbbf24" opacity="0.52"/>
-      <circle cx="883.4" cy="181.2" r="0.77" fill="#fde047" opacity="0.51"/>
-      <circle cx="836.6" cy="184.0" r="0.73" fill="#fbbf24" opacity="0.49"/>
-      <circle cx="888.8" cy="183.9" r="0.69" fill="#fbbf24" opacity="0.48"/>
-      <circle cx="834.2" cy="180.9" r="0.65" fill="#fde047" opacity="0.46"/>
-      <circle cx="888.8" cy="187.1" r="0.61" fill="#fbbf24" opacity="0.45"/>
-      <circle cx="834.1" cy="177.5" r="0.58" fill="#fbbf24" opacity="0.43"/>
-      <circle cx="889.5" cy="190.9" r="0.54" fill="#fde047" opacity="0.42"/>
-      <circle cx="861.6" cy="183.2" r="6.5" fill="#fbbf24" opacity="0.85" filter="url(#bloom)" class="core-pulse"/>
-      <circle cx="861.6" cy="183.2" r="2.3" fill="#ffffff" opacity="0.98"/>
+        <ellipse cx="862.6" cy="183.2" rx="42.9" ry="25.2" transform="rotate(12.8 862.6 183.2)" fill="#fbbf24" opacity="0.2" filter="url(#galaxy-blur)"/>
+      <ellipse cx="862.6" cy="183.2" rx="28.1" ry="16.3" transform="rotate(37.8 862.6 183.2)" fill="#fde047" opacity="0.18" filter="url(#galaxy-blur)"/>
+      <circle cx="865.4" cy="183.7" r="1.80" fill="#fde047" opacity="0.90"/>
+      <circle cx="859.5" cy="182.5" r="1.76" fill="#fbbf24" opacity="0.89"/>
+      <circle cx="867.0" cy="184.6" r="1.72" fill="#fbbf24" opacity="0.87"/>
+      <circle cx="855.2" cy="180.4" r="1.69" fill="#fde047" opacity="0.86"/>
+      <circle cx="867.8" cy="185.7" r="1.65" fill="#fbbf24" opacity="0.84"/>
+      <circle cx="855.8" cy="179.3" r="1.61" fill="#ffffff" opacity="0.83"/>
+      <circle cx="866.7" cy="186.1" r="1.57" fill="#fde047" opacity="0.81"/>
+      <circle cx="856.5" cy="178.0" r="1.53" fill="#fbbf24" opacity="0.80"/>
+      <circle cx="867.6" cy="188.7" r="1.49" fill="#fbbf24" opacity="0.78"/>
+      <circle cx="859.0" cy="178.2" r="1.46" fill="#fde047" opacity="0.77"/>
+      <circle cx="865.6" cy="189.1" r="1.42" fill="#ffffff" opacity="0.75"/>
+      <circle cx="860.2" cy="176.1" r="1.38" fill="#fbbf24" opacity="0.74"/>
+      <circle cx="863.8" cy="191.7" r="1.34" fill="#fde047" opacity="0.73"/>
+      <circle cx="862.7" cy="175.0" r="1.30" fill="#fbbf24" opacity="0.71"/>
+      <circle cx="861.0" cy="191.4" r="1.26" fill="#fbbf24" opacity="0.70"/>
+      <circle cx="865.7" cy="174.6" r="1.23" fill="#fde047" opacity="0.68"/>
+      <circle cx="856.8" cy="193.5" r="1.19" fill="#fbbf24" opacity="0.67"/>
+      <circle cx="869.5" cy="174.0" r="1.15" fill="#fbbf24" opacity="0.65"/>
+      <circle cx="852.8" cy="193.3" r="1.11" fill="#fde047" opacity="0.64"/>
+      <circle cx="872.3" cy="175.1" r="1.07" fill="#fbbf24" opacity="0.62"/>
+      <circle cx="849.3" cy="192.1" r="1.04" fill="#ffffff" opacity="0.61"/>
+      <circle cx="876.8" cy="175.4" r="1.00" fill="#fde047" opacity="0.59"/>
+      <circle cx="845.9" cy="190.7" r="0.96" fill="#fbbf24" opacity="0.58"/>
+      <circle cx="882.5" cy="176.0" r="0.92" fill="#fbbf24" opacity="0.57"/>
+      <circle cx="841.4" cy="189.2" r="0.88" fill="#fde047" opacity="0.55"/>
+      <circle cx="885.9" cy="178.1" r="0.84" fill="#ffffff" opacity="0.54"/>
+      <circle cx="839.4" cy="186.8" r="0.81" fill="#fbbf24" opacity="0.52"/>
+      <circle cx="884.7" cy="181.1" r="0.77" fill="#fde047" opacity="0.51"/>
+      <circle cx="837.3" cy="184.1" r="0.73" fill="#fbbf24" opacity="0.49"/>
+      <circle cx="890.2" cy="183.9" r="0.69" fill="#fbbf24" opacity="0.48"/>
+      <circle cx="834.9" cy="180.9" r="0.65" fill="#fde047" opacity="0.46"/>
+      <circle cx="890.2" cy="187.2" r="0.61" fill="#fbbf24" opacity="0.45"/>
+      <circle cx="834.7" cy="177.4" r="0.58" fill="#fbbf24" opacity="0.43"/>
+      <circle cx="890.9" cy="191.0" r="0.54" fill="#fde047" opacity="0.42"/>
+      <circle cx="862.6" cy="183.2" r="6.5" fill="#fbbf24" opacity="0.85" filter="url(#bloom)" class="core-pulse"/>
+      <circle cx="862.6" cy="183.2" r="2.3" fill="#ffffff" opacity="0.98"/>
         <!-- Borderless Editorial Typography -->
-        <text x="895.6" y="179.2" text-anchor="start" fill="#f8fafc" font-size="13" font-weight="700" letter-spacing="0.3" class="halo-text">Husain-Taher</text>
-        <text x="895.6" y="194.2" text-anchor="start" fill="#94a3b8" font-size="10.5" font-weight="500" class="halo-text">JavaScript · 6 commits · <tspan fill="#34d399" font-weight="700">Active</tspan></text>
+        <text x="896.6" y="179.2" text-anchor="start" fill="#f8fafc" font-size="13" font-weight="700" letter-spacing="0.3" class="halo-text">Husain-Taher</text>
+        <text x="896.6" y="194.2" text-anchor="start" fill="#94a3b8" font-size="10.5" font-weight="500" class="halo-text">JavaScript · 7 commits · <tspan fill="#34d399" font-weight="700">Active</tspan></text>
       </g>
     
 
